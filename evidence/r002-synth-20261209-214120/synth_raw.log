@@ -1,0 +1,2812 @@
+
+-- Running command `read_verilog /workspace/rtl/spi_slave.v /workspace/rtl/spi_slave_top.v; hierarchy -check -top spi_slave_top; proc; opt; fsm; opt; memory; opt; techmap; opt; stat' --
+
+1. Executing Verilog-2005 frontend: /workspace/rtl/spi_slave.v
+Parsing Verilog input from `/workspace/rtl/spi_slave.v' to AST representation.
+Generating RTLIL representation for module `\spi_slave'.
+Warning: Replacing memory \regs with list of registers. See /workspace/rtl/spi_slave.v:75
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /workspace/rtl/spi_slave_top.v
+Parsing Verilog input from `/workspace/rtl/spi_slave_top.v' to AST representation.
+Generating RTLIL representation for module `\spi_slave_top'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \spi_slave_top
+Used module:     \spi_slave
+Parameter \CPOL = 1
+Parameter \CPHA = 1
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_slave'.
+Parameter \CPOL = 1
+Parameter \CPHA = 1
+Generating RTLIL representation for module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+Warning: Replacing memory \regs with list of registers. See /workspace/rtl/spi_slave.v:75
+Parameter \CPOL = 1
+Parameter \CPHA = 0
+
+3.3. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_slave'.
+Parameter \CPOL = 1
+Parameter \CPHA = 0
+Generating RTLIL representation for module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+Warning: Replacing memory \regs with list of registers. See /workspace/rtl/spi_slave.v:75
+Parameter \CPOL = 0
+Parameter \CPHA = 1
+
+3.4. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_slave'.
+Parameter \CPOL = 0
+Parameter \CPHA = 1
+Generating RTLIL representation for module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+Warning: Replacing memory \regs with list of registers. See /workspace/rtl/spi_slave.v:75
+Parameter \CPOL = 0
+Parameter \CPHA = 0
+
+3.5. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_slave'.
+Parameter \CPOL = 0
+Parameter \CPHA = 0
+Generating RTLIL representation for module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+Warning: Replacing memory \regs with list of registers. See /workspace/rtl/spi_slave.v:75
+
+3.6. Analyzing design hierarchy..
+Top module:  \spi_slave_top
+Used module:     $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave
+Used module:     $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave
+Used module:     $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave
+Used module:     $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave
+
+3.7. Analyzing design hierarchy..
+Top module:  \spi_slave_top
+Used module:     $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave
+Used module:     $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave
+Used module:     $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave
+Used module:     $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave
+Removing unused module `\spi_slave'.
+Removed 1 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$/workspace/rtl/spi_slave.v:63$302 in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Marked 15 switch rules as full_case in process $proc$/workspace/rtl/spi_slave.v:63$302 in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Removed 1 dead cases from process $proc$/workspace/rtl/spi_slave.v:63$222 in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Marked 15 switch rules as full_case in process $proc$/workspace/rtl/spi_slave.v:63$222 in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Removed 1 dead cases from process $proc$/workspace/rtl/spi_slave.v:63$142 in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Marked 15 switch rules as full_case in process $proc$/workspace/rtl/spi_slave.v:63$142 in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Removed 1 dead cases from process $proc$/workspace/rtl/spi_slave.v:63$382 in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Marked 15 switch rules as full_case in process $proc$/workspace/rtl/spi_slave.v:63$382 in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Removed a total of 4 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 16 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+Found async reset \rst_n in `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+Found async reset \rst_n in `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+Found async reset \rst_n in `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~72 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+     1/57: $10$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$354
+     2/57: $10$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$353
+     3/57: $9$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$352
+     4/57: $9$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$351
+     5/57: $8$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$350
+     6/57: $8$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$349
+     7/57: $10$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$347
+     8/57: $9$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$346
+     9/57: $9$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR[2:0]$345
+    10/57: $8$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$343
+    11/57: $8$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR[2:0]$342
+    12/57: $7$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$338
+    13/57: $7$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR[2:0]$337
+    14/57: $7$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$340
+    15/57: $7$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$339
+    16/57: $6$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$335
+    17/57: $6$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$334
+    18/57: $6$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$333
+    19/57: $6$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR[2:0]$332
+    20/57: $5$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$330
+    21/57: $5$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$329
+    22/57: $5$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$328
+    23/57: $5$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR[2:0]$327
+    24/57: $4$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$326
+    25/57: $4$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$325
+    26/57: $4$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$324
+    27/57: $4$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR[2:0]$323
+    28/57: $3$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$322
+    29/57: $3$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$321
+    30/57: $3$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$320
+    31/57: $3$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR[2:0]$319
+    32/57: $2$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$315
+    33/57: $2$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$314
+    34/57: $2$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$313
+    35/57: $2$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR[2:0]$312
+    36/57: $1$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA[7:0]$311
+    37/57: $1$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR[2:0]$310
+    38/57: $1$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA[7:0]$309
+    39/57: $1$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR[2:0]$308
+    40/57: $0\cs_q[0:0]
+    41/57: $0\sclk_q[0:0]
+    42/57: $0\regs[7][7:0]
+    43/57: $0\regs[6][7:0]
+    44/57: $0\regs[5][7:0]
+    45/57: $0\regs[4][7:0]
+    46/57: $0\regs[3][7:0]
+    47/57: $0\regs[2][7:0]
+    48/57: $0\regs[1][7:0]
+    49/57: $0\regs[0][7:0]
+    50/57: $0\addr[6:0]
+    51/57: $0\is_write[0:0]
+    52/57: $0\sh_out[7:0]
+    53/57: $0\sh_in[7:0]
+    54/57: $0\bit_cnt[2:0]
+    55/57: $0\state[1:0]
+    56/57: $0\busy[0:0]
+    57/57: $0\miso[0:0]
+Creating decoders for process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+     1/57: $10$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$274
+     2/57: $10$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$273
+     3/57: $9$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$272
+     4/57: $9$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$271
+     5/57: $8$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$270
+     6/57: $8$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$269
+     7/57: $10$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$267
+     8/57: $9$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$266
+     9/57: $9$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR[2:0]$265
+    10/57: $8$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$263
+    11/57: $8$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR[2:0]$262
+    12/57: $7$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$258
+    13/57: $7$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR[2:0]$257
+    14/57: $7$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$260
+    15/57: $7$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$259
+    16/57: $6$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$255
+    17/57: $6$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$254
+    18/57: $6$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$253
+    19/57: $6$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR[2:0]$252
+    20/57: $5$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$250
+    21/57: $5$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$249
+    22/57: $5$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$248
+    23/57: $5$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR[2:0]$247
+    24/57: $4$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$246
+    25/57: $4$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$245
+    26/57: $4$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$244
+    27/57: $4$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR[2:0]$243
+    28/57: $3$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$242
+    29/57: $3$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$241
+    30/57: $3$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$240
+    31/57: $3$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR[2:0]$239
+    32/57: $2$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$235
+    33/57: $2$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$234
+    34/57: $2$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$233
+    35/57: $2$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR[2:0]$232
+    36/57: $1$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA[7:0]$231
+    37/57: $1$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR[2:0]$230
+    38/57: $1$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA[7:0]$229
+    39/57: $1$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR[2:0]$228
+    40/57: $0\cs_q[0:0]
+    41/57: $0\sclk_q[0:0]
+    42/57: $0\regs[7][7:0]
+    43/57: $0\regs[6][7:0]
+    44/57: $0\regs[5][7:0]
+    45/57: $0\regs[4][7:0]
+    46/57: $0\regs[3][7:0]
+    47/57: $0\regs[2][7:0]
+    48/57: $0\regs[1][7:0]
+    49/57: $0\regs[0][7:0]
+    50/57: $0\addr[6:0]
+    51/57: $0\is_write[0:0]
+    52/57: $0\sh_out[7:0]
+    53/57: $0\sh_in[7:0]
+    54/57: $0\bit_cnt[2:0]
+    55/57: $0\state[1:0]
+    56/57: $0\busy[0:0]
+    57/57: $0\miso[0:0]
+Creating decoders for process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+     1/57: $10$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$194
+     2/57: $10$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$193
+     3/57: $9$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$192
+     4/57: $9$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$191
+     5/57: $8$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$190
+     6/57: $8$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$189
+     7/57: $10$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$187
+     8/57: $9$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$186
+     9/57: $9$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR[2:0]$185
+    10/57: $8$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$183
+    11/57: $8$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR[2:0]$182
+    12/57: $7$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$178
+    13/57: $7$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR[2:0]$177
+    14/57: $7$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$180
+    15/57: $7$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$179
+    16/57: $6$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$175
+    17/57: $6$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$174
+    18/57: $6$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$173
+    19/57: $6$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR[2:0]$172
+    20/57: $5$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$170
+    21/57: $5$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$169
+    22/57: $5$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$168
+    23/57: $5$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR[2:0]$167
+    24/57: $4$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$166
+    25/57: $4$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$165
+    26/57: $4$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$164
+    27/57: $4$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR[2:0]$163
+    28/57: $3$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$162
+    29/57: $3$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$161
+    30/57: $3$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$160
+    31/57: $3$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR[2:0]$159
+    32/57: $2$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$155
+    33/57: $2$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$154
+    34/57: $2$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$153
+    35/57: $2$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR[2:0]$152
+    36/57: $1$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA[7:0]$151
+    37/57: $1$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR[2:0]$150
+    38/57: $1$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA[7:0]$149
+    39/57: $1$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR[2:0]$148
+    40/57: $0\cs_q[0:0]
+    41/57: $0\sclk_q[0:0]
+    42/57: $0\regs[7][7:0]
+    43/57: $0\regs[6][7:0]
+    44/57: $0\regs[5][7:0]
+    45/57: $0\regs[4][7:0]
+    46/57: $0\regs[3][7:0]
+    47/57: $0\regs[2][7:0]
+    48/57: $0\regs[1][7:0]
+    49/57: $0\regs[0][7:0]
+    50/57: $0\addr[6:0]
+    51/57: $0\is_write[0:0]
+    52/57: $0\sh_out[7:0]
+    53/57: $0\sh_in[7:0]
+    54/57: $0\bit_cnt[2:0]
+    55/57: $0\state[1:0]
+    56/57: $0\busy[0:0]
+    57/57: $0\miso[0:0]
+Creating decoders for process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+     1/57: $10$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$434
+     2/57: $10$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$433
+     3/57: $9$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$432
+     4/57: $9$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$431
+     5/57: $8$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$430
+     6/57: $8$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$429
+     7/57: $10$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$427
+     8/57: $9$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$426
+     9/57: $9$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR[2:0]$425
+    10/57: $8$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$423
+    11/57: $8$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR[2:0]$422
+    12/57: $7$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$418
+    13/57: $7$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR[2:0]$417
+    14/57: $7$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$420
+    15/57: $7$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$419
+    16/57: $6$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$415
+    17/57: $6$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$414
+    18/57: $6$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$413
+    19/57: $6$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR[2:0]$412
+    20/57: $5$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$410
+    21/57: $5$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$409
+    22/57: $5$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$408
+    23/57: $5$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR[2:0]$407
+    24/57: $4$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$406
+    25/57: $4$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$405
+    26/57: $4$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$404
+    27/57: $4$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR[2:0]$403
+    28/57: $3$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$402
+    29/57: $3$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$401
+    30/57: $3$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$400
+    31/57: $3$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR[2:0]$399
+    32/57: $2$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$395
+    33/57: $2$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$394
+    34/57: $2$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$393
+    35/57: $2$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR[2:0]$392
+    36/57: $1$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA[7:0]$391
+    37/57: $1$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR[2:0]$390
+    38/57: $1$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA[7:0]$389
+    39/57: $1$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR[2:0]$388
+    40/57: $0\cs_q[0:0]
+    41/57: $0\sclk_q[0:0]
+    42/57: $0\regs[7][7:0]
+    43/57: $0\regs[6][7:0]
+    44/57: $0\regs[5][7:0]
+    45/57: $0\regs[4][7:0]
+    46/57: $0\regs[3][7:0]
+    47/57: $0\regs[2][7:0]
+    48/57: $0\regs[1][7:0]
+    49/57: $0\regs[0][7:0]
+    50/57: $0\addr[6:0]
+    51/57: $0\is_write[0:0]
+    52/57: $0\sh_out[7:0]
+    53/57: $0\sh_in[7:0]
+    54/57: $0\bit_cnt[2:0]
+    55/57: $0\state[1:0]
+    56/57: $0\busy[0:0]
+    57/57: $0\miso[0:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\miso' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4095' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\busy' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4096' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\state' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4097' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\bit_cnt' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4098' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\sh_in' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4099' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\sh_out' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4100' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\is_write' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4101' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\addr' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4102' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\sclk_q' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4103' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\cs_q' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4104' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\regs[0]' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4105' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\regs[1]' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4106' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\regs[2]' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4107' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\regs[3]' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4108' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\regs[4]' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4109' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\regs[5]' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4110' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\regs[6]' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4111' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.\regs[7]' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4112' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_ADDR' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4113' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$283_DATA' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4114' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_ADDR' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4115' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$284_DATA' using process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+  created $adff cell `$procdff$4116' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\miso' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4117' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\busy' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4118' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\state' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4119' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\bit_cnt' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4120' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\sh_in' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4121' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\sh_out' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4122' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\is_write' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4123' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\addr' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4124' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\sclk_q' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4125' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\cs_q' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4126' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\regs[0]' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4127' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\regs[1]' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4128' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\regs[2]' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4129' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\regs[3]' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4130' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\regs[4]' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4131' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\regs[5]' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4132' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\regs[6]' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4133' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.\regs[7]' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4134' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_ADDR' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4135' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$203_DATA' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4136' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_ADDR' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4137' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$204_DATA' using process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+  created $adff cell `$procdff$4138' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\miso' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4139' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\busy' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4140' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\state' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4141' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\bit_cnt' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4142' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\sh_in' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4143' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\sh_out' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4144' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\is_write' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4145' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\addr' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4146' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\sclk_q' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4147' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\cs_q' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4148' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\regs[0]' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4149' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\regs[1]' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4150' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\regs[2]' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4151' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\regs[3]' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4152' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\regs[4]' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4153' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\regs[5]' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4154' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\regs[6]' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4155' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.\regs[7]' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4156' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_ADDR' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4157' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$123_DATA' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4158' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_ADDR' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4159' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$124_DATA' using process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+  created $adff cell `$procdff$4160' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\miso' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4161' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\busy' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4162' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\state' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4163' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\bit_cnt' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4164' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\sh_in' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4165' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\sh_out' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4166' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\is_write' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4167' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\addr' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4168' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\sclk_q' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4169' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\cs_q' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4170' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\regs[0]' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4171' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\regs[1]' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4172' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\regs[2]' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4173' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\regs[3]' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4174' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\regs[4]' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4175' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\regs[5]' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4176' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\regs[6]' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4177' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.\regs[7]' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4178' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_ADDR' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4179' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$mem2reg_rd$\regs$/workspace/rtl/spi_slave.v:116$363_DATA' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4180' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_ADDR' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4181' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$mem2reg_wr$\regs$/workspace/rtl/spi_slave.v:128$364_DATA' using process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+  created $adff cell `$procdff$4182' with positive edge clock and negative level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 18 empty switches in `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+Removing empty process `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$302'.
+Found and cleaned up 18 empty switches in `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+Removing empty process `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$222'.
+Found and cleaned up 18 empty switches in `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+Removing empty process `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$142'.
+Found and cleaned up 18 empty switches in `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+Removing empty process `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.$proc$/workspace/rtl/spi_slave.v:63$382'.
+Cleaned up 72 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+<suppressed ~68 debug messages>
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+<suppressed ~68 debug messages>
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+<suppressed ~68 debug messages>
+Optimizing module spi_slave_top.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+<suppressed ~68 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Optimizing module spi_slave_top.
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\spi_slave_top'.
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+<suppressed ~15 debug messages>
+Removed a total of 20 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$960.
+    dead port 2/2 on $mux $procmux$960.
+    dead port 1/2 on $mux $procmux$957.
+    dead port 2/2 on $mux $procmux$957.
+    dead port 1/2 on $mux $procmux$954.
+    dead port 2/2 on $mux $procmux$954.
+    dead port 1/2 on $mux $procmux$951.
+    dead port 2/2 on $mux $procmux$951.
+    dead port 1/2 on $mux $procmux$948.
+    dead port 2/2 on $mux $procmux$948.
+    dead port 1/2 on $mux $procmux$945.
+    dead port 2/2 on $mux $procmux$945.
+    dead port 1/2 on $mux $procmux$942.
+    dead port 2/2 on $mux $procmux$942.
+    dead port 1/2 on $mux $procmux$939.
+    dead port 2/2 on $mux $procmux$939.
+    dead port 1/2 on $mux $procmux$936.
+    dead port 2/2 on $mux $procmux$936.
+    dead port 1/2 on $mux $procmux$933.
+    dead port 2/2 on $mux $procmux$933.
+    dead port 1/2 on $mux $procmux$930.
+    dead port 2/2 on $mux $procmux$930.
+    dead port 1/2 on $mux $procmux$927.
+    dead port 2/2 on $mux $procmux$927.
+    dead port 1/2 on $mux $procmux$924.
+    dead port 2/2 on $mux $procmux$924.
+    dead port 1/2 on $mux $procmux$921.
+    dead port 2/2 on $mux $procmux$921.
+    dead port 1/2 on $mux $procmux$919.
+    dead port 2/2 on $mux $procmux$919.
+    dead port 1/2 on $mux $procmux$915.
+    dead port 2/2 on $mux $procmux$915.
+    dead port 1/2 on $mux $procmux$912.
+    dead port 2/2 on $mux $procmux$912.
+    dead port 1/2 on $mux $procmux$910.
+    dead port 2/2 on $mux $procmux$910.
+    dead port 1/2 on $mux $procmux$906.
+    dead port 2/2 on $mux $procmux$906.
+    dead port 1/2 on $mux $procmux$903.
+    dead port 2/2 on $mux $procmux$903.
+    dead port 1/2 on $mux $procmux$901.
+    dead port 2/2 on $mux $procmux$901.
+    dead port 1/2 on $mux $procmux$897.
+    dead port 2/2 on $mux $procmux$897.
+    dead port 1/2 on $mux $procmux$894.
+    dead port 2/2 on $mux $procmux$894.
+    dead port 1/2 on $mux $procmux$892.
+    dead port 2/2 on $mux $procmux$892.
+    dead port 1/2 on $mux $procmux$888.
+    dead port 2/2 on $mux $procmux$888.
+    dead port 1/2 on $mux $procmux$885.
+    dead port 2/2 on $mux $procmux$885.
+    dead port 1/2 on $mux $procmux$883.
+    dead port 2/2 on $mux $procmux$883.
+    dead port 1/2 on $mux $procmux$880.
+    dead port 2/2 on $mux $procmux$880.
+    dead port 1/2 on $mux $procmux$876.
+    dead port 2/2 on $mux $procmux$876.
+    dead port 1/2 on $mux $procmux$873.
+    dead port 2/2 on $mux $procmux$873.
+    dead port 1/2 on $mux $procmux$871.
+    dead port 2/2 on $mux $procmux$871.
+    dead port 1/2 on $mux $procmux$868.
+    dead port 2/2 on $mux $procmux$868.
+    dead port 1/2 on $mux $procmux$864.
+    dead port 2/2 on $mux $procmux$864.
+    dead port 1/2 on $mux $procmux$861.
+    dead port 2/2 on $mux $procmux$861.
+    dead port 1/2 on $mux $procmux$859.
+    dead port 2/2 on $mux $procmux$859.
+    dead port 1/2 on $mux $procmux$856.
+    dead port 2/2 on $mux $procmux$856.
+    dead port 1/2 on $mux $procmux$852.
+    dead port 2/2 on $mux $procmux$852.
+    dead port 1/2 on $mux $procmux$849.
+    dead port 2/2 on $mux $procmux$849.
+    dead port 1/2 on $mux $procmux$847.
+    dead port 2/2 on $mux $procmux$847.
+    dead port 1/2 on $mux $procmux$844.
+    dead port 2/2 on $mux $procmux$844.
+    dead port 1/2 on $mux $procmux$840.
+    dead port 2/2 on $mux $procmux$840.
+    dead port 1/2 on $mux $procmux$837.
+    dead port 2/2 on $mux $procmux$837.
+    dead port 1/2 on $mux $procmux$835.
+    dead port 2/2 on $mux $procmux$835.
+    dead port 1/2 on $mux $procmux$832.
+    dead port 2/2 on $mux $procmux$832.
+    dead port 1/2 on $mux $procmux$830.
+    dead port 2/2 on $mux $procmux$830.
+    dead port 1/2 on $mux $procmux$825.
+    dead port 2/2 on $mux $procmux$825.
+    dead port 1/2 on $mux $procmux$822.
+    dead port 2/2 on $mux $procmux$822.
+    dead port 1/2 on $mux $procmux$820.
+    dead port 2/2 on $mux $procmux$820.
+    dead port 1/2 on $mux $procmux$817.
+    dead port 2/2 on $mux $procmux$817.
+    dead port 1/2 on $mux $procmux$815.
+    dead port 2/2 on $mux $procmux$815.
+    dead port 1/2 on $mux $procmux$810.
+    dead port 2/2 on $mux $procmux$810.
+    dead port 1/2 on $mux $procmux$807.
+    dead port 2/2 on $mux $procmux$807.
+    dead port 1/2 on $mux $procmux$805.
+    dead port 2/2 on $mux $procmux$805.
+    dead port 1/2 on $mux $procmux$802.
+    dead port 2/2 on $mux $procmux$802.
+    dead port 1/2 on $mux $procmux$800.
+    dead port 2/2 on $mux $procmux$800.
+    dead port 1/2 on $mux $procmux$795.
+    dead port 2/2 on $mux $procmux$795.
+    dead port 1/2 on $mux $procmux$792.
+    dead port 2/2 on $mux $procmux$792.
+    dead port 1/2 on $mux $procmux$790.
+    dead port 2/2 on $mux $procmux$790.
+    dead port 1/2 on $mux $procmux$787.
+    dead port 2/2 on $mux $procmux$787.
+    dead port 1/2 on $mux $procmux$785.
+    dead port 2/2 on $mux $procmux$785.
+    dead port 1/2 on $mux $procmux$780.
+    dead port 2/2 on $mux $procmux$780.
+    dead port 1/2 on $mux $procmux$777.
+    dead port 2/2 on $mux $procmux$777.
+    dead port 1/2 on $mux $procmux$775.
+    dead port 2/2 on $mux $procmux$775.
+    dead port 1/2 on $mux $procmux$772.
+    dead port 2/2 on $mux $procmux$772.
+    dead port 1/2 on $mux $procmux$770.
+    dead port 2/2 on $mux $procmux$770.
+    dead port 1/2 on $mux $procmux$768.
+    dead port 2/2 on $mux $procmux$768.
+    dead port 1/2 on $mux $procmux$762.
+    dead port 2/2 on $mux $procmux$762.
+    dead port 1/2 on $mux $procmux$759.
+    dead port 2/2 on $mux $procmux$759.
+    dead port 1/2 on $mux $procmux$757.
+    dead port 2/2 on $mux $procmux$757.
+    dead port 1/2 on $mux $procmux$754.
+    dead port 2/2 on $mux $procmux$754.
+    dead port 1/2 on $mux $procmux$752.
+    dead port 2/2 on $mux $procmux$752.
+    dead port 1/2 on $mux $procmux$750.
+    dead port 2/2 on $mux $procmux$750.
+    dead port 1/2 on $mux $procmux$744.
+    dead port 2/2 on $mux $procmux$744.
+    dead port 1/2 on $mux $procmux$741.
+    dead port 2/2 on $mux $procmux$741.
+    dead port 1/2 on $mux $procmux$739.
+    dead port 2/2 on $mux $procmux$739.
+    dead port 1/2 on $mux $procmux$736.
+    dead port 2/2 on $mux $procmux$736.
+    dead port 1/2 on $mux $procmux$734.
+    dead port 2/2 on $mux $procmux$734.
+    dead port 1/2 on $mux $procmux$732.
+    dead port 2/2 on $mux $procmux$732.
+    dead port 1/2 on $mux $procmux$726.
+    dead port 2/2 on $mux $procmux$726.
+    dead port 1/2 on $mux $procmux$723.
+    dead port 2/2 on $mux $procmux$723.
+    dead port 1/2 on $mux $procmux$721.
+    dead port 2/2 on $mux $procmux$721.
+    dead port 1/2 on $mux $procmux$718.
+    dead port 2/2 on $mux $procmux$718.
+    dead port 1/2 on $mux $procmux$716.
+    dead port 2/2 on $mux $procmux$716.
+    dead port 1/2 on $mux $procmux$714.
+    dead port 2/2 on $mux $procmux$714.
+    dead port 1/2 on $mux $procmux$708.
+    dead port 2/2 on $mux $procmux$708.
+    dead port 1/2 on $mux $procmux$705.
+    dead port 2/2 on $mux $procmux$705.
+    dead port 1/2 on $mux $procmux$703.
+    dead port 2/2 on $mux $procmux$703.
+    dead port 1/2 on $mux $procmux$700.
+    dead port 2/2 on $mux $procmux$700.
+    dead port 1/2 on $mux $procmux$698.
+    dead port 2/2 on $mux $procmux$698.
+    dead port 1/2 on $mux $procmux$696.
+    dead port 2/2 on $mux $procmux$696.
+    dead port 1/2 on $mux $procmux$694.
+    dead port 2/2 on $mux $procmux$694.
+    dead port 1/2 on $mux $procmux$687.
+    dead port 2/2 on $mux $procmux$687.
+    dead port 1/2 on $mux $procmux$684.
+    dead port 2/2 on $mux $procmux$684.
+    dead port 1/2 on $mux $procmux$682.
+    dead port 2/2 on $mux $procmux$682.
+    dead port 1/2 on $mux $procmux$679.
+    dead port 2/2 on $mux $procmux$679.
+    dead port 1/2 on $mux $procmux$677.
+    dead port 2/2 on $mux $procmux$677.
+    dead port 1/2 on $mux $procmux$675.
+    dead port 2/2 on $mux $procmux$675.
+    dead port 1/2 on $mux $procmux$673.
+    dead port 2/2 on $mux $procmux$673.
+    dead port 1/2 on $mux $procmux$666.
+    dead port 2/2 on $mux $procmux$666.
+    dead port 1/2 on $mux $procmux$663.
+    dead port 2/2 on $mux $procmux$663.
+    dead port 1/2 on $mux $procmux$661.
+    dead port 2/2 on $mux $procmux$661.
+    dead port 1/2 on $mux $procmux$658.
+    dead port 2/2 on $mux $procmux$658.
+    dead port 1/2 on $mux $procmux$656.
+    dead port 2/2 on $mux $procmux$656.
+    dead port 1/2 on $mux $procmux$654.
+    dead port 2/2 on $mux $procmux$654.
+    dead port 1/2 on $mux $procmux$652.
+    dead port 2/2 on $mux $procmux$652.
+    dead port 1/2 on $mux $procmux$650.
+    dead port 2/2 on $mux $procmux$650.
+    dead port 1/2 on $mux $procmux$642.
+    dead port 2/2 on $mux $procmux$642.
+    dead port 1/2 on $mux $procmux$639.
+    dead port 2/2 on $mux $procmux$639.
+    dead port 1/2 on $mux $procmux$637.
+    dead port 2/2 on $mux $procmux$637.
+    dead port 1/2 on $mux $procmux$634.
+    dead port 2/2 on $mux $procmux$634.
+    dead port 1/2 on $mux $procmux$632.
+    dead port 2/2 on $mux $procmux$632.
+    dead port 1/2 on $mux $procmux$630.
+    dead port 2/2 on $mux $procmux$630.
+    dead port 1/2 on $mux $procmux$628.
+    dead port 2/2 on $mux $procmux$628.
+    dead port 1/2 on $mux $procmux$626.
+    dead port 2/2 on $mux $procmux$626.
+    dead port 1/2 on $mux $procmux$618.
+    dead port 1/2 on $mux $procmux$615.
+    dead port 1/2 on $mux $procmux$613.
+    dead port 2/2 on $mux $procmux$610.
+    dead port 2/2 on $mux $procmux$608.
+    dead port 2/2 on $mux $procmux$606.
+    dead port 1/2 on $mux $procmux$604.
+    dead port 2/2 on $mux $procmux$602.
+    dead port 1/2 on $mux $procmux$585.
+    dead port 2/2 on $mux $procmux$585.
+    dead port 1/2 on $mux $procmux$582.
+    dead port 2/2 on $mux $procmux$582.
+    dead port 1/2 on $mux $procmux$580.
+    dead port 2/2 on $mux $procmux$580.
+    dead port 1/2 on $mux $procmux$577.
+    dead port 2/2 on $mux $procmux$577.
+    dead port 1/2 on $mux $procmux$575.
+    dead port 2/2 on $mux $procmux$575.
+    dead port 1/2 on $mux $procmux$573.
+    dead port 2/2 on $mux $procmux$573.
+    dead port 1/2 on $mux $procmux$570.
+    dead port 2/2 on $mux $procmux$570.
+    dead port 1/2 on $mux $procmux$564.
+    dead port 2/2 on $mux $procmux$564.
+    dead port 1/2 on $mux $procmux$561.
+    dead port 2/2 on $mux $procmux$561.
+    dead port 1/2 on $mux $procmux$559.
+    dead port 2/2 on $mux $procmux$559.
+    dead port 1/2 on $mux $procmux$556.
+    dead port 2/2 on $mux $procmux$556.
+    dead port 1/2 on $mux $procmux$554.
+    dead port 2/2 on $mux $procmux$554.
+    dead port 1/2 on $mux $procmux$552.
+    dead port 2/2 on $mux $procmux$552.
+    dead port 1/2 on $mux $procmux$549.
+    dead port 2/2 on $mux $procmux$549.
+    dead port 1/2 on $mux $procmux$543.
+    dead port 2/2 on $mux $procmux$543.
+    dead port 1/2 on $mux $procmux$540.
+    dead port 2/2 on $mux $procmux$540.
+    dead port 1/2 on $mux $procmux$538.
+    dead port 2/2 on $mux $procmux$538.
+    dead port 1/2 on $mux $procmux$535.
+    dead port 2/2 on $mux $procmux$535.
+    dead port 1/2 on $mux $procmux$533.
+    dead port 2/2 on $mux $procmux$533.
+    dead port 1/2 on $mux $procmux$531.
+    dead port 2/2 on $mux $procmux$531.
+    dead port 1/2 on $mux $procmux$528.
+    dead port 2/2 on $mux $procmux$528.
+    dead port 1/2 on $mux $procmux$526.
+    dead port 2/2 on $mux $procmux$526.
+    dead port 1/2 on $mux $procmux$519.
+    dead port 2/2 on $mux $procmux$519.
+    dead port 1/2 on $mux $procmux$516.
+    dead port 2/2 on $mux $procmux$516.
+    dead port 1/2 on $mux $procmux$514.
+    dead port 2/2 on $mux $procmux$514.
+    dead port 1/2 on $mux $procmux$511.
+    dead port 2/2 on $mux $procmux$511.
+    dead port 1/2 on $mux $procmux$509.
+    dead port 2/2 on $mux $procmux$509.
+    dead port 1/2 on $mux $procmux$507.
+    dead port 2/2 on $mux $procmux$507.
+    dead port 1/2 on $mux $procmux$504.
+    dead port 2/2 on $mux $procmux$504.
+    dead port 1/2 on $mux $procmux$502.
+    dead port 2/2 on $mux $procmux$502.
+    dead port 1/2 on $mux $procmux$495.
+    dead port 2/2 on $mux $procmux$495.
+    dead port 1/2 on $mux $procmux$492.
+    dead port 2/2 on $mux $procmux$492.
+    dead port 1/2 on $mux $procmux$490.
+    dead port 2/2 on $mux $procmux$490.
+    dead port 1/2 on $mux $procmux$487.
+    dead port 2/2 on $mux $procmux$487.
+    dead port 1/2 on $mux $procmux$485.
+    dead port 2/2 on $mux $procmux$485.
+    dead port 1/2 on $mux $procmux$483.
+    dead port 2/2 on $mux $procmux$483.
+    dead port 1/2 on $mux $procmux$480.
+    dead port 2/2 on $mux $procmux$480.
+    dead port 1/2 on $mux $procmux$478.
+    dead port 2/2 on $mux $procmux$478.
+    dead port 1/2 on $mux $procmux$476.
+    dead port 2/2 on $mux $procmux$476.
+    dead port 1/2 on $mux $procmux$468.
+    dead port 2/2 on $mux $procmux$468.
+    dead port 1/2 on $mux $procmux$465.
+    dead port 2/2 on $mux $procmux$465.
+    dead port 1/2 on $mux $procmux$463.
+    dead port 2/2 on $mux $procmux$463.
+    dead port 1/2 on $mux $procmux$460.
+    dead port 2/2 on $mux $procmux$460.
+    dead port 1/2 on $mux $procmux$458.
+    dead port 2/2 on $mux $procmux$458.
+    dead port 1/2 on $mux $procmux$456.
+    dead port 2/2 on $mux $procmux$456.
+    dead port 1/2 on $mux $procmux$453.
+    dead port 2/2 on $mux $procmux$453.
+    dead port 1/2 on $mux $procmux$451.
+    dead port 2/2 on $mux $procmux$451.
+    dead port 1/2 on $mux $procmux$449.
+    dead port 2/2 on $mux $procmux$449.
+Running muxtree optimizer on module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1873.
+    dead port 2/2 on $mux $procmux$1873.
+    dead port 1/2 on $mux $procmux$1870.
+    dead port 2/2 on $mux $procmux$1870.
+    dead port 1/2 on $mux $procmux$1867.
+    dead port 2/2 on $mux $procmux$1867.
+    dead port 1/2 on $mux $procmux$1864.
+    dead port 2/2 on $mux $procmux$1864.
+    dead port 1/2 on $mux $procmux$1861.
+    dead port 2/2 on $mux $procmux$1861.
+    dead port 1/2 on $mux $procmux$1858.
+    dead port 2/2 on $mux $procmux$1858.
+    dead port 1/2 on $mux $procmux$1855.
+    dead port 2/2 on $mux $procmux$1855.
+    dead port 1/2 on $mux $procmux$1852.
+    dead port 2/2 on $mux $procmux$1852.
+    dead port 1/2 on $mux $procmux$1849.
+    dead port 2/2 on $mux $procmux$1849.
+    dead port 1/2 on $mux $procmux$1846.
+    dead port 2/2 on $mux $procmux$1846.
+    dead port 1/2 on $mux $procmux$1843.
+    dead port 2/2 on $mux $procmux$1843.
+    dead port 1/2 on $mux $procmux$1840.
+    dead port 2/2 on $mux $procmux$1840.
+    dead port 1/2 on $mux $procmux$1837.
+    dead port 2/2 on $mux $procmux$1837.
+    dead port 1/2 on $mux $procmux$1834.
+    dead port 2/2 on $mux $procmux$1834.
+    dead port 1/2 on $mux $procmux$1832.
+    dead port 2/2 on $mux $procmux$1832.
+    dead port 1/2 on $mux $procmux$1828.
+    dead port 2/2 on $mux $procmux$1828.
+    dead port 1/2 on $mux $procmux$1825.
+    dead port 2/2 on $mux $procmux$1825.
+    dead port 1/2 on $mux $procmux$1823.
+    dead port 2/2 on $mux $procmux$1823.
+    dead port 1/2 on $mux $procmux$1819.
+    dead port 2/2 on $mux $procmux$1819.
+    dead port 1/2 on $mux $procmux$1816.
+    dead port 2/2 on $mux $procmux$1816.
+    dead port 1/2 on $mux $procmux$1814.
+    dead port 2/2 on $mux $procmux$1814.
+    dead port 1/2 on $mux $procmux$1810.
+    dead port 2/2 on $mux $procmux$1810.
+    dead port 1/2 on $mux $procmux$1807.
+    dead port 2/2 on $mux $procmux$1807.
+    dead port 1/2 on $mux $procmux$1805.
+    dead port 2/2 on $mux $procmux$1805.
+    dead port 1/2 on $mux $procmux$1801.
+    dead port 2/2 on $mux $procmux$1801.
+    dead port 1/2 on $mux $procmux$1798.
+    dead port 2/2 on $mux $procmux$1798.
+    dead port 1/2 on $mux $procmux$1796.
+    dead port 2/2 on $mux $procmux$1796.
+    dead port 1/2 on $mux $procmux$1793.
+    dead port 2/2 on $mux $procmux$1793.
+    dead port 1/2 on $mux $procmux$1789.
+    dead port 2/2 on $mux $procmux$1789.
+    dead port 1/2 on $mux $procmux$1786.
+    dead port 2/2 on $mux $procmux$1786.
+    dead port 1/2 on $mux $procmux$1784.
+    dead port 2/2 on $mux $procmux$1784.
+    dead port 1/2 on $mux $procmux$1781.
+    dead port 2/2 on $mux $procmux$1781.
+    dead port 1/2 on $mux $procmux$1777.
+    dead port 2/2 on $mux $procmux$1777.
+    dead port 1/2 on $mux $procmux$1774.
+    dead port 2/2 on $mux $procmux$1774.
+    dead port 1/2 on $mux $procmux$1772.
+    dead port 2/2 on $mux $procmux$1772.
+    dead port 1/2 on $mux $procmux$1769.
+    dead port 2/2 on $mux $procmux$1769.
+    dead port 1/2 on $mux $procmux$1765.
+    dead port 2/2 on $mux $procmux$1765.
+    dead port 1/2 on $mux $procmux$1762.
+    dead port 2/2 on $mux $procmux$1762.
+    dead port 1/2 on $mux $procmux$1760.
+    dead port 2/2 on $mux $procmux$1760.
+    dead port 1/2 on $mux $procmux$1757.
+    dead port 2/2 on $mux $procmux$1757.
+    dead port 1/2 on $mux $procmux$1753.
+    dead port 2/2 on $mux $procmux$1753.
+    dead port 1/2 on $mux $procmux$1750.
+    dead port 2/2 on $mux $procmux$1750.
+    dead port 1/2 on $mux $procmux$1748.
+    dead port 2/2 on $mux $procmux$1748.
+    dead port 1/2 on $mux $procmux$1745.
+    dead port 2/2 on $mux $procmux$1745.
+    dead port 1/2 on $mux $procmux$1743.
+    dead port 2/2 on $mux $procmux$1743.
+    dead port 1/2 on $mux $procmux$1738.
+    dead port 2/2 on $mux $procmux$1738.
+    dead port 1/2 on $mux $procmux$1735.
+    dead port 2/2 on $mux $procmux$1735.
+    dead port 1/2 on $mux $procmux$1733.
+    dead port 2/2 on $mux $procmux$1733.
+    dead port 1/2 on $mux $procmux$1730.
+    dead port 2/2 on $mux $procmux$1730.
+    dead port 1/2 on $mux $procmux$1728.
+    dead port 2/2 on $mux $procmux$1728.
+    dead port 1/2 on $mux $procmux$1723.
+    dead port 2/2 on $mux $procmux$1723.
+    dead port 1/2 on $mux $procmux$1720.
+    dead port 2/2 on $mux $procmux$1720.
+    dead port 1/2 on $mux $procmux$1718.
+    dead port 2/2 on $mux $procmux$1718.
+    dead port 1/2 on $mux $procmux$1715.
+    dead port 2/2 on $mux $procmux$1715.
+    dead port 1/2 on $mux $procmux$1713.
+    dead port 2/2 on $mux $procmux$1713.
+    dead port 1/2 on $mux $procmux$1708.
+    dead port 2/2 on $mux $procmux$1708.
+    dead port 1/2 on $mux $procmux$1705.
+    dead port 2/2 on $mux $procmux$1705.
+    dead port 1/2 on $mux $procmux$1703.
+    dead port 2/2 on $mux $procmux$1703.
+    dead port 1/2 on $mux $procmux$1700.
+    dead port 2/2 on $mux $procmux$1700.
+    dead port 1/2 on $mux $procmux$1698.
+    dead port 2/2 on $mux $procmux$1698.
+    dead port 1/2 on $mux $procmux$1693.
+    dead port 2/2 on $mux $procmux$1693.
+    dead port 1/2 on $mux $procmux$1690.
+    dead port 2/2 on $mux $procmux$1690.
+    dead port 1/2 on $mux $procmux$1688.
+    dead port 2/2 on $mux $procmux$1688.
+    dead port 1/2 on $mux $procmux$1685.
+    dead port 2/2 on $mux $procmux$1685.
+    dead port 1/2 on $mux $procmux$1683.
+    dead port 2/2 on $mux $procmux$1683.
+    dead port 1/2 on $mux $procmux$1681.
+    dead port 2/2 on $mux $procmux$1681.
+    dead port 1/2 on $mux $procmux$1675.
+    dead port 2/2 on $mux $procmux$1675.
+    dead port 1/2 on $mux $procmux$1672.
+    dead port 2/2 on $mux $procmux$1672.
+    dead port 1/2 on $mux $procmux$1670.
+    dead port 2/2 on $mux $procmux$1670.
+    dead port 1/2 on $mux $procmux$1667.
+    dead port 2/2 on $mux $procmux$1667.
+    dead port 1/2 on $mux $procmux$1665.
+    dead port 2/2 on $mux $procmux$1665.
+    dead port 1/2 on $mux $procmux$1663.
+    dead port 2/2 on $mux $procmux$1663.
+    dead port 1/2 on $mux $procmux$1657.
+    dead port 2/2 on $mux $procmux$1657.
+    dead port 1/2 on $mux $procmux$1654.
+    dead port 2/2 on $mux $procmux$1654.
+    dead port 1/2 on $mux $procmux$1652.
+    dead port 2/2 on $mux $procmux$1652.
+    dead port 1/2 on $mux $procmux$1649.
+    dead port 2/2 on $mux $procmux$1649.
+    dead port 1/2 on $mux $procmux$1647.
+    dead port 2/2 on $mux $procmux$1647.
+    dead port 1/2 on $mux $procmux$1645.
+    dead port 2/2 on $mux $procmux$1645.
+    dead port 1/2 on $mux $procmux$1639.
+    dead port 2/2 on $mux $procmux$1639.
+    dead port 1/2 on $mux $procmux$1636.
+    dead port 2/2 on $mux $procmux$1636.
+    dead port 1/2 on $mux $procmux$1634.
+    dead port 2/2 on $mux $procmux$1634.
+    dead port 1/2 on $mux $procmux$1631.
+    dead port 2/2 on $mux $procmux$1631.
+    dead port 1/2 on $mux $procmux$1629.
+    dead port 2/2 on $mux $procmux$1629.
+    dead port 1/2 on $mux $procmux$1627.
+    dead port 2/2 on $mux $procmux$1627.
+    dead port 1/2 on $mux $procmux$1621.
+    dead port 2/2 on $mux $procmux$1621.
+    dead port 1/2 on $mux $procmux$1618.
+    dead port 2/2 on $mux $procmux$1618.
+    dead port 1/2 on $mux $procmux$1616.
+    dead port 2/2 on $mux $procmux$1616.
+    dead port 1/2 on $mux $procmux$1613.
+    dead port 2/2 on $mux $procmux$1613.
+    dead port 1/2 on $mux $procmux$1611.
+    dead port 2/2 on $mux $procmux$1611.
+    dead port 1/2 on $mux $procmux$1609.
+    dead port 2/2 on $mux $procmux$1609.
+    dead port 1/2 on $mux $procmux$1607.
+    dead port 2/2 on $mux $procmux$1607.
+    dead port 1/2 on $mux $procmux$1600.
+    dead port 2/2 on $mux $procmux$1600.
+    dead port 1/2 on $mux $procmux$1597.
+    dead port 2/2 on $mux $procmux$1597.
+    dead port 1/2 on $mux $procmux$1595.
+    dead port 2/2 on $mux $procmux$1595.
+    dead port 1/2 on $mux $procmux$1592.
+    dead port 2/2 on $mux $procmux$1592.
+    dead port 1/2 on $mux $procmux$1590.
+    dead port 2/2 on $mux $procmux$1590.
+    dead port 1/2 on $mux $procmux$1588.
+    dead port 2/2 on $mux $procmux$1588.
+    dead port 1/2 on $mux $procmux$1586.
+    dead port 2/2 on $mux $procmux$1586.
+    dead port 1/2 on $mux $procmux$1579.
+    dead port 2/2 on $mux $procmux$1579.
+    dead port 1/2 on $mux $procmux$1576.
+    dead port 2/2 on $mux $procmux$1576.
+    dead port 1/2 on $mux $procmux$1574.
+    dead port 2/2 on $mux $procmux$1574.
+    dead port 1/2 on $mux $procmux$1571.
+    dead port 2/2 on $mux $procmux$1571.
+    dead port 1/2 on $mux $procmux$1569.
+    dead port 2/2 on $mux $procmux$1569.
+    dead port 1/2 on $mux $procmux$1567.
+    dead port 2/2 on $mux $procmux$1567.
+    dead port 1/2 on $mux $procmux$1565.
+    dead port 2/2 on $mux $procmux$1565.
+    dead port 1/2 on $mux $procmux$1563.
+    dead port 2/2 on $mux $procmux$1563.
+    dead port 1/2 on $mux $procmux$1555.
+    dead port 2/2 on $mux $procmux$1555.
+    dead port 1/2 on $mux $procmux$1552.
+    dead port 2/2 on $mux $procmux$1552.
+    dead port 1/2 on $mux $procmux$1550.
+    dead port 2/2 on $mux $procmux$1550.
+    dead port 1/2 on $mux $procmux$1547.
+    dead port 2/2 on $mux $procmux$1547.
+    dead port 1/2 on $mux $procmux$1545.
+    dead port 2/2 on $mux $procmux$1545.
+    dead port 1/2 on $mux $procmux$1543.
+    dead port 2/2 on $mux $procmux$1543.
+    dead port 1/2 on $mux $procmux$1541.
+    dead port 2/2 on $mux $procmux$1541.
+    dead port 1/2 on $mux $procmux$1539.
+    dead port 2/2 on $mux $procmux$1539.
+    dead port 1/2 on $mux $procmux$1531.
+    dead port 1/2 on $mux $procmux$1528.
+    dead port 1/2 on $mux $procmux$1526.
+    dead port 2/2 on $mux $procmux$1523.
+    dead port 2/2 on $mux $procmux$1521.
+    dead port 2/2 on $mux $procmux$1519.
+    dead port 1/2 on $mux $procmux$1517.
+    dead port 2/2 on $mux $procmux$1515.
+    dead port 1/2 on $mux $procmux$1498.
+    dead port 2/2 on $mux $procmux$1498.
+    dead port 1/2 on $mux $procmux$1495.
+    dead port 2/2 on $mux $procmux$1495.
+    dead port 1/2 on $mux $procmux$1493.
+    dead port 2/2 on $mux $procmux$1493.
+    dead port 1/2 on $mux $procmux$1490.
+    dead port 2/2 on $mux $procmux$1490.
+    dead port 1/2 on $mux $procmux$1488.
+    dead port 2/2 on $mux $procmux$1488.
+    dead port 1/2 on $mux $procmux$1486.
+    dead port 2/2 on $mux $procmux$1486.
+    dead port 1/2 on $mux $procmux$1483.
+    dead port 2/2 on $mux $procmux$1483.
+    dead port 1/2 on $mux $procmux$1477.
+    dead port 2/2 on $mux $procmux$1477.
+    dead port 1/2 on $mux $procmux$1474.
+    dead port 2/2 on $mux $procmux$1474.
+    dead port 1/2 on $mux $procmux$1472.
+    dead port 2/2 on $mux $procmux$1472.
+    dead port 1/2 on $mux $procmux$1469.
+    dead port 2/2 on $mux $procmux$1469.
+    dead port 1/2 on $mux $procmux$1467.
+    dead port 2/2 on $mux $procmux$1467.
+    dead port 1/2 on $mux $procmux$1465.
+    dead port 2/2 on $mux $procmux$1465.
+    dead port 1/2 on $mux $procmux$1462.
+    dead port 2/2 on $mux $procmux$1462.
+    dead port 1/2 on $mux $procmux$1456.
+    dead port 2/2 on $mux $procmux$1456.
+    dead port 1/2 on $mux $procmux$1453.
+    dead port 2/2 on $mux $procmux$1453.
+    dead port 1/2 on $mux $procmux$1451.
+    dead port 2/2 on $mux $procmux$1451.
+    dead port 1/2 on $mux $procmux$1448.
+    dead port 2/2 on $mux $procmux$1448.
+    dead port 1/2 on $mux $procmux$1446.
+    dead port 2/2 on $mux $procmux$1446.
+    dead port 1/2 on $mux $procmux$1444.
+    dead port 2/2 on $mux $procmux$1444.
+    dead port 1/2 on $mux $procmux$1441.
+    dead port 2/2 on $mux $procmux$1441.
+    dead port 1/2 on $mux $procmux$1439.
+    dead port 2/2 on $mux $procmux$1439.
+    dead port 1/2 on $mux $procmux$1432.
+    dead port 2/2 on $mux $procmux$1432.
+    dead port 1/2 on $mux $procmux$1429.
+    dead port 2/2 on $mux $procmux$1429.
+    dead port 1/2 on $mux $procmux$1427.
+    dead port 2/2 on $mux $procmux$1427.
+    dead port 1/2 on $mux $procmux$1424.
+    dead port 2/2 on $mux $procmux$1424.
+    dead port 1/2 on $mux $procmux$1422.
+    dead port 2/2 on $mux $procmux$1422.
+    dead port 1/2 on $mux $procmux$1420.
+    dead port 2/2 on $mux $procmux$1420.
+    dead port 1/2 on $mux $procmux$1417.
+    dead port 2/2 on $mux $procmux$1417.
+    dead port 1/2 on $mux $procmux$1415.
+    dead port 2/2 on $mux $procmux$1415.
+    dead port 1/2 on $mux $procmux$1408.
+    dead port 2/2 on $mux $procmux$1408.
+    dead port 1/2 on $mux $procmux$1405.
+    dead port 2/2 on $mux $procmux$1405.
+    dead port 1/2 on $mux $procmux$1403.
+    dead port 2/2 on $mux $procmux$1403.
+    dead port 1/2 on $mux $procmux$1400.
+    dead port 2/2 on $mux $procmux$1400.
+    dead port 1/2 on $mux $procmux$1398.
+    dead port 2/2 on $mux $procmux$1398.
+    dead port 1/2 on $mux $procmux$1396.
+    dead port 2/2 on $mux $procmux$1396.
+    dead port 1/2 on $mux $procmux$1393.
+    dead port 2/2 on $mux $procmux$1393.
+    dead port 1/2 on $mux $procmux$1391.
+    dead port 2/2 on $mux $procmux$1391.
+    dead port 1/2 on $mux $procmux$1389.
+    dead port 2/2 on $mux $procmux$1389.
+    dead port 1/2 on $mux $procmux$1381.
+    dead port 2/2 on $mux $procmux$1381.
+    dead port 1/2 on $mux $procmux$1378.
+    dead port 2/2 on $mux $procmux$1378.
+    dead port 1/2 on $mux $procmux$1376.
+    dead port 2/2 on $mux $procmux$1376.
+    dead port 1/2 on $mux $procmux$1373.
+    dead port 2/2 on $mux $procmux$1373.
+    dead port 1/2 on $mux $procmux$1371.
+    dead port 2/2 on $mux $procmux$1371.
+    dead port 1/2 on $mux $procmux$1369.
+    dead port 2/2 on $mux $procmux$1369.
+    dead port 1/2 on $mux $procmux$1366.
+    dead port 2/2 on $mux $procmux$1366.
+    dead port 1/2 on $mux $procmux$1364.
+    dead port 2/2 on $mux $procmux$1364.
+    dead port 1/2 on $mux $procmux$1362.
+    dead port 2/2 on $mux $procmux$1362.
+Running muxtree optimizer on module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$2786.
+    dead port 2/2 on $mux $procmux$2786.
+    dead port 1/2 on $mux $procmux$2783.
+    dead port 2/2 on $mux $procmux$2783.
+    dead port 1/2 on $mux $procmux$2780.
+    dead port 2/2 on $mux $procmux$2780.
+    dead port 1/2 on $mux $procmux$2777.
+    dead port 2/2 on $mux $procmux$2777.
+    dead port 1/2 on $mux $procmux$2774.
+    dead port 2/2 on $mux $procmux$2774.
+    dead port 1/2 on $mux $procmux$2771.
+    dead port 2/2 on $mux $procmux$2771.
+    dead port 1/2 on $mux $procmux$2768.
+    dead port 2/2 on $mux $procmux$2768.
+    dead port 1/2 on $mux $procmux$2765.
+    dead port 2/2 on $mux $procmux$2765.
+    dead port 1/2 on $mux $procmux$2762.
+    dead port 2/2 on $mux $procmux$2762.
+    dead port 1/2 on $mux $procmux$2759.
+    dead port 2/2 on $mux $procmux$2759.
+    dead port 1/2 on $mux $procmux$2756.
+    dead port 2/2 on $mux $procmux$2756.
+    dead port 1/2 on $mux $procmux$2753.
+    dead port 2/2 on $mux $procmux$2753.
+    dead port 1/2 on $mux $procmux$2750.
+    dead port 2/2 on $mux $procmux$2750.
+    dead port 1/2 on $mux $procmux$2747.
+    dead port 2/2 on $mux $procmux$2747.
+    dead port 1/2 on $mux $procmux$2745.
+    dead port 2/2 on $mux $procmux$2745.
+    dead port 1/2 on $mux $procmux$2741.
+    dead port 2/2 on $mux $procmux$2741.
+    dead port 1/2 on $mux $procmux$2738.
+    dead port 2/2 on $mux $procmux$2738.
+    dead port 1/2 on $mux $procmux$2736.
+    dead port 2/2 on $mux $procmux$2736.
+    dead port 1/2 on $mux $procmux$2732.
+    dead port 2/2 on $mux $procmux$2732.
+    dead port 1/2 on $mux $procmux$2729.
+    dead port 2/2 on $mux $procmux$2729.
+    dead port 1/2 on $mux $procmux$2727.
+    dead port 2/2 on $mux $procmux$2727.
+    dead port 1/2 on $mux $procmux$2723.
+    dead port 2/2 on $mux $procmux$2723.
+    dead port 1/2 on $mux $procmux$2720.
+    dead port 2/2 on $mux $procmux$2720.
+    dead port 1/2 on $mux $procmux$2718.
+    dead port 2/2 on $mux $procmux$2718.
+    dead port 1/2 on $mux $procmux$2714.
+    dead port 2/2 on $mux $procmux$2714.
+    dead port 1/2 on $mux $procmux$2711.
+    dead port 2/2 on $mux $procmux$2711.
+    dead port 1/2 on $mux $procmux$2709.
+    dead port 2/2 on $mux $procmux$2709.
+    dead port 1/2 on $mux $procmux$2706.
+    dead port 2/2 on $mux $procmux$2706.
+    dead port 1/2 on $mux $procmux$2702.
+    dead port 2/2 on $mux $procmux$2702.
+    dead port 1/2 on $mux $procmux$2699.
+    dead port 2/2 on $mux $procmux$2699.
+    dead port 1/2 on $mux $procmux$2697.
+    dead port 2/2 on $mux $procmux$2697.
+    dead port 1/2 on $mux $procmux$2694.
+    dead port 2/2 on $mux $procmux$2694.
+    dead port 1/2 on $mux $procmux$2690.
+    dead port 2/2 on $mux $procmux$2690.
+    dead port 1/2 on $mux $procmux$2687.
+    dead port 2/2 on $mux $procmux$2687.
+    dead port 1/2 on $mux $procmux$2685.
+    dead port 2/2 on $mux $procmux$2685.
+    dead port 1/2 on $mux $procmux$2682.
+    dead port 2/2 on $mux $procmux$2682.
+    dead port 1/2 on $mux $procmux$2678.
+    dead port 2/2 on $mux $procmux$2678.
+    dead port 1/2 on $mux $procmux$2675.
+    dead port 2/2 on $mux $procmux$2675.
+    dead port 1/2 on $mux $procmux$2673.
+    dead port 2/2 on $mux $procmux$2673.
+    dead port 1/2 on $mux $procmux$2670.
+    dead port 2/2 on $mux $procmux$2670.
+    dead port 1/2 on $mux $procmux$2666.
+    dead port 2/2 on $mux $procmux$2666.
+    dead port 1/2 on $mux $procmux$2663.
+    dead port 2/2 on $mux $procmux$2663.
+    dead port 1/2 on $mux $procmux$2661.
+    dead port 2/2 on $mux $procmux$2661.
+    dead port 1/2 on $mux $procmux$2658.
+    dead port 2/2 on $mux $procmux$2658.
+    dead port 1/2 on $mux $procmux$2656.
+    dead port 2/2 on $mux $procmux$2656.
+    dead port 1/2 on $mux $procmux$2651.
+    dead port 2/2 on $mux $procmux$2651.
+    dead port 1/2 on $mux $procmux$2648.
+    dead port 2/2 on $mux $procmux$2648.
+    dead port 1/2 on $mux $procmux$2646.
+    dead port 2/2 on $mux $procmux$2646.
+    dead port 1/2 on $mux $procmux$2643.
+    dead port 2/2 on $mux $procmux$2643.
+    dead port 1/2 on $mux $procmux$2641.
+    dead port 2/2 on $mux $procmux$2641.
+    dead port 1/2 on $mux $procmux$2636.
+    dead port 2/2 on $mux $procmux$2636.
+    dead port 1/2 on $mux $procmux$2633.
+    dead port 2/2 on $mux $procmux$2633.
+    dead port 1/2 on $mux $procmux$2631.
+    dead port 2/2 on $mux $procmux$2631.
+    dead port 1/2 on $mux $procmux$2628.
+    dead port 2/2 on $mux $procmux$2628.
+    dead port 1/2 on $mux $procmux$2626.
+    dead port 2/2 on $mux $procmux$2626.
+    dead port 1/2 on $mux $procmux$2621.
+    dead port 2/2 on $mux $procmux$2621.
+    dead port 1/2 on $mux $procmux$2618.
+    dead port 2/2 on $mux $procmux$2618.
+    dead port 1/2 on $mux $procmux$2616.
+    dead port 2/2 on $mux $procmux$2616.
+    dead port 1/2 on $mux $procmux$2613.
+    dead port 2/2 on $mux $procmux$2613.
+    dead port 1/2 on $mux $procmux$2611.
+    dead port 2/2 on $mux $procmux$2611.
+    dead port 1/2 on $mux $procmux$2606.
+    dead port 2/2 on $mux $procmux$2606.
+    dead port 1/2 on $mux $procmux$2603.
+    dead port 2/2 on $mux $procmux$2603.
+    dead port 1/2 on $mux $procmux$2601.
+    dead port 2/2 on $mux $procmux$2601.
+    dead port 1/2 on $mux $procmux$2598.
+    dead port 2/2 on $mux $procmux$2598.
+    dead port 1/2 on $mux $procmux$2596.
+    dead port 2/2 on $mux $procmux$2596.
+    dead port 1/2 on $mux $procmux$2594.
+    dead port 2/2 on $mux $procmux$2594.
+    dead port 1/2 on $mux $procmux$2588.
+    dead port 2/2 on $mux $procmux$2588.
+    dead port 1/2 on $mux $procmux$2585.
+    dead port 2/2 on $mux $procmux$2585.
+    dead port 1/2 on $mux $procmux$2583.
+    dead port 2/2 on $mux $procmux$2583.
+    dead port 1/2 on $mux $procmux$2580.
+    dead port 2/2 on $mux $procmux$2580.
+    dead port 1/2 on $mux $procmux$2578.
+    dead port 2/2 on $mux $procmux$2578.
+    dead port 1/2 on $mux $procmux$2576.
+    dead port 2/2 on $mux $procmux$2576.
+    dead port 1/2 on $mux $procmux$2570.
+    dead port 2/2 on $mux $procmux$2570.
+    dead port 1/2 on $mux $procmux$2567.
+    dead port 2/2 on $mux $procmux$2567.
+    dead port 1/2 on $mux $procmux$2565.
+    dead port 2/2 on $mux $procmux$2565.
+    dead port 1/2 on $mux $procmux$2562.
+    dead port 2/2 on $mux $procmux$2562.
+    dead port 1/2 on $mux $procmux$2560.
+    dead port 2/2 on $mux $procmux$2560.
+    dead port 1/2 on $mux $procmux$2558.
+    dead port 2/2 on $mux $procmux$2558.
+    dead port 1/2 on $mux $procmux$2552.
+    dead port 2/2 on $mux $procmux$2552.
+    dead port 1/2 on $mux $procmux$2549.
+    dead port 2/2 on $mux $procmux$2549.
+    dead port 1/2 on $mux $procmux$2547.
+    dead port 2/2 on $mux $procmux$2547.
+    dead port 1/2 on $mux $procmux$2544.
+    dead port 2/2 on $mux $procmux$2544.
+    dead port 1/2 on $mux $procmux$2542.
+    dead port 2/2 on $mux $procmux$2542.
+    dead port 1/2 on $mux $procmux$2540.
+    dead port 2/2 on $mux $procmux$2540.
+    dead port 1/2 on $mux $procmux$2534.
+    dead port 2/2 on $mux $procmux$2534.
+    dead port 1/2 on $mux $procmux$2531.
+    dead port 2/2 on $mux $procmux$2531.
+    dead port 1/2 on $mux $procmux$2529.
+    dead port 2/2 on $mux $procmux$2529.
+    dead port 1/2 on $mux $procmux$2526.
+    dead port 2/2 on $mux $procmux$2526.
+    dead port 1/2 on $mux $procmux$2524.
+    dead port 2/2 on $mux $procmux$2524.
+    dead port 1/2 on $mux $procmux$2522.
+    dead port 2/2 on $mux $procmux$2522.
+    dead port 1/2 on $mux $procmux$2520.
+    dead port 2/2 on $mux $procmux$2520.
+    dead port 1/2 on $mux $procmux$2513.
+    dead port 2/2 on $mux $procmux$2513.
+    dead port 1/2 on $mux $procmux$2510.
+    dead port 2/2 on $mux $procmux$2510.
+    dead port 1/2 on $mux $procmux$2508.
+    dead port 2/2 on $mux $procmux$2508.
+    dead port 1/2 on $mux $procmux$2505.
+    dead port 2/2 on $mux $procmux$2505.
+    dead port 1/2 on $mux $procmux$2503.
+    dead port 2/2 on $mux $procmux$2503.
+    dead port 1/2 on $mux $procmux$2501.
+    dead port 2/2 on $mux $procmux$2501.
+    dead port 1/2 on $mux $procmux$2499.
+    dead port 2/2 on $mux $procmux$2499.
+    dead port 1/2 on $mux $procmux$2492.
+    dead port 2/2 on $mux $procmux$2492.
+    dead port 1/2 on $mux $procmux$2489.
+    dead port 2/2 on $mux $procmux$2489.
+    dead port 1/2 on $mux $procmux$2487.
+    dead port 2/2 on $mux $procmux$2487.
+    dead port 1/2 on $mux $procmux$2484.
+    dead port 2/2 on $mux $procmux$2484.
+    dead port 1/2 on $mux $procmux$2482.
+    dead port 2/2 on $mux $procmux$2482.
+    dead port 1/2 on $mux $procmux$2480.
+    dead port 2/2 on $mux $procmux$2480.
+    dead port 1/2 on $mux $procmux$2478.
+    dead port 2/2 on $mux $procmux$2478.
+    dead port 1/2 on $mux $procmux$2476.
+    dead port 2/2 on $mux $procmux$2476.
+    dead port 1/2 on $mux $procmux$2468.
+    dead port 2/2 on $mux $procmux$2468.
+    dead port 1/2 on $mux $procmux$2465.
+    dead port 2/2 on $mux $procmux$2465.
+    dead port 1/2 on $mux $procmux$2463.
+    dead port 2/2 on $mux $procmux$2463.
+    dead port 1/2 on $mux $procmux$2460.
+    dead port 2/2 on $mux $procmux$2460.
+    dead port 1/2 on $mux $procmux$2458.
+    dead port 2/2 on $mux $procmux$2458.
+    dead port 1/2 on $mux $procmux$2456.
+    dead port 2/2 on $mux $procmux$2456.
+    dead port 1/2 on $mux $procmux$2454.
+    dead port 2/2 on $mux $procmux$2454.
+    dead port 1/2 on $mux $procmux$2452.
+    dead port 2/2 on $mux $procmux$2452.
+    dead port 1/2 on $mux $procmux$2444.
+    dead port 1/2 on $mux $procmux$2441.
+    dead port 1/2 on $mux $procmux$2439.
+    dead port 2/2 on $mux $procmux$2436.
+    dead port 2/2 on $mux $procmux$2434.
+    dead port 2/2 on $mux $procmux$2432.
+    dead port 1/2 on $mux $procmux$2430.
+    dead port 2/2 on $mux $procmux$2428.
+    dead port 1/2 on $mux $procmux$2411.
+    dead port 2/2 on $mux $procmux$2411.
+    dead port 1/2 on $mux $procmux$2408.
+    dead port 2/2 on $mux $procmux$2408.
+    dead port 1/2 on $mux $procmux$2406.
+    dead port 2/2 on $mux $procmux$2406.
+    dead port 1/2 on $mux $procmux$2403.
+    dead port 2/2 on $mux $procmux$2403.
+    dead port 1/2 on $mux $procmux$2401.
+    dead port 2/2 on $mux $procmux$2401.
+    dead port 1/2 on $mux $procmux$2399.
+    dead port 2/2 on $mux $procmux$2399.
+    dead port 1/2 on $mux $procmux$2396.
+    dead port 2/2 on $mux $procmux$2396.
+    dead port 1/2 on $mux $procmux$2390.
+    dead port 2/2 on $mux $procmux$2390.
+    dead port 1/2 on $mux $procmux$2387.
+    dead port 2/2 on $mux $procmux$2387.
+    dead port 1/2 on $mux $procmux$2385.
+    dead port 2/2 on $mux $procmux$2385.
+    dead port 1/2 on $mux $procmux$2382.
+    dead port 2/2 on $mux $procmux$2382.
+    dead port 1/2 on $mux $procmux$2380.
+    dead port 2/2 on $mux $procmux$2380.
+    dead port 1/2 on $mux $procmux$2378.
+    dead port 2/2 on $mux $procmux$2378.
+    dead port 1/2 on $mux $procmux$2375.
+    dead port 2/2 on $mux $procmux$2375.
+    dead port 1/2 on $mux $procmux$2369.
+    dead port 2/2 on $mux $procmux$2369.
+    dead port 1/2 on $mux $procmux$2366.
+    dead port 2/2 on $mux $procmux$2366.
+    dead port 1/2 on $mux $procmux$2364.
+    dead port 2/2 on $mux $procmux$2364.
+    dead port 1/2 on $mux $procmux$2361.
+    dead port 2/2 on $mux $procmux$2361.
+    dead port 1/2 on $mux $procmux$2359.
+    dead port 2/2 on $mux $procmux$2359.
+    dead port 1/2 on $mux $procmux$2357.
+    dead port 2/2 on $mux $procmux$2357.
+    dead port 1/2 on $mux $procmux$2354.
+    dead port 2/2 on $mux $procmux$2354.
+    dead port 1/2 on $mux $procmux$2352.
+    dead port 2/2 on $mux $procmux$2352.
+    dead port 1/2 on $mux $procmux$2345.
+    dead port 2/2 on $mux $procmux$2345.
+    dead port 1/2 on $mux $procmux$2342.
+    dead port 2/2 on $mux $procmux$2342.
+    dead port 1/2 on $mux $procmux$2340.
+    dead port 2/2 on $mux $procmux$2340.
+    dead port 1/2 on $mux $procmux$2337.
+    dead port 2/2 on $mux $procmux$2337.
+    dead port 1/2 on $mux $procmux$2335.
+    dead port 2/2 on $mux $procmux$2335.
+    dead port 1/2 on $mux $procmux$2333.
+    dead port 2/2 on $mux $procmux$2333.
+    dead port 1/2 on $mux $procmux$2330.
+    dead port 2/2 on $mux $procmux$2330.
+    dead port 1/2 on $mux $procmux$2328.
+    dead port 2/2 on $mux $procmux$2328.
+    dead port 1/2 on $mux $procmux$2321.
+    dead port 2/2 on $mux $procmux$2321.
+    dead port 1/2 on $mux $procmux$2318.
+    dead port 2/2 on $mux $procmux$2318.
+    dead port 1/2 on $mux $procmux$2316.
+    dead port 2/2 on $mux $procmux$2316.
+    dead port 1/2 on $mux $procmux$2313.
+    dead port 2/2 on $mux $procmux$2313.
+    dead port 1/2 on $mux $procmux$2311.
+    dead port 2/2 on $mux $procmux$2311.
+    dead port 1/2 on $mux $procmux$2309.
+    dead port 2/2 on $mux $procmux$2309.
+    dead port 1/2 on $mux $procmux$2306.
+    dead port 2/2 on $mux $procmux$2306.
+    dead port 1/2 on $mux $procmux$2304.
+    dead port 2/2 on $mux $procmux$2304.
+    dead port 1/2 on $mux $procmux$2302.
+    dead port 2/2 on $mux $procmux$2302.
+    dead port 1/2 on $mux $procmux$2294.
+    dead port 2/2 on $mux $procmux$2294.
+    dead port 1/2 on $mux $procmux$2291.
+    dead port 2/2 on $mux $procmux$2291.
+    dead port 1/2 on $mux $procmux$2289.
+    dead port 2/2 on $mux $procmux$2289.
+    dead port 1/2 on $mux $procmux$2286.
+    dead port 2/2 on $mux $procmux$2286.
+    dead port 1/2 on $mux $procmux$2284.
+    dead port 2/2 on $mux $procmux$2284.
+    dead port 1/2 on $mux $procmux$2282.
+    dead port 2/2 on $mux $procmux$2282.
+    dead port 1/2 on $mux $procmux$2279.
+    dead port 2/2 on $mux $procmux$2279.
+    dead port 1/2 on $mux $procmux$2277.
+    dead port 2/2 on $mux $procmux$2277.
+    dead port 1/2 on $mux $procmux$2275.
+    dead port 2/2 on $mux $procmux$2275.
+Running muxtree optimizer on module \spi_slave_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$3699.
+    dead port 2/2 on $mux $procmux$3699.
+    dead port 1/2 on $mux $procmux$3696.
+    dead port 2/2 on $mux $procmux$3696.
+    dead port 1/2 on $mux $procmux$3693.
+    dead port 2/2 on $mux $procmux$3693.
+    dead port 1/2 on $mux $procmux$3690.
+    dead port 2/2 on $mux $procmux$3690.
+    dead port 1/2 on $mux $procmux$3687.
+    dead port 2/2 on $mux $procmux$3687.
+    dead port 1/2 on $mux $procmux$3684.
+    dead port 2/2 on $mux $procmux$3684.
+    dead port 1/2 on $mux $procmux$3681.
+    dead port 2/2 on $mux $procmux$3681.
+    dead port 1/2 on $mux $procmux$3678.
+    dead port 2/2 on $mux $procmux$3678.
+    dead port 1/2 on $mux $procmux$3675.
+    dead port 2/2 on $mux $procmux$3675.
+    dead port 1/2 on $mux $procmux$3672.
+    dead port 2/2 on $mux $procmux$3672.
+    dead port 1/2 on $mux $procmux$3669.
+    dead port 2/2 on $mux $procmux$3669.
+    dead port 1/2 on $mux $procmux$3666.
+    dead port 2/2 on $mux $procmux$3666.
+    dead port 1/2 on $mux $procmux$3663.
+    dead port 2/2 on $mux $procmux$3663.
+    dead port 1/2 on $mux $procmux$3660.
+    dead port 2/2 on $mux $procmux$3660.
+    dead port 1/2 on $mux $procmux$3658.
+    dead port 2/2 on $mux $procmux$3658.
+    dead port 1/2 on $mux $procmux$3654.
+    dead port 2/2 on $mux $procmux$3654.
+    dead port 1/2 on $mux $procmux$3651.
+    dead port 2/2 on $mux $procmux$3651.
+    dead port 1/2 on $mux $procmux$3649.
+    dead port 2/2 on $mux $procmux$3649.
+    dead port 1/2 on $mux $procmux$3645.
+    dead port 2/2 on $mux $procmux$3645.
+    dead port 1/2 on $mux $procmux$3642.
+    dead port 2/2 on $mux $procmux$3642.
+    dead port 1/2 on $mux $procmux$3640.
+    dead port 2/2 on $mux $procmux$3640.
+    dead port 1/2 on $mux $procmux$3636.
+    dead port 2/2 on $mux $procmux$3636.
+    dead port 1/2 on $mux $procmux$3633.
+    dead port 2/2 on $mux $procmux$3633.
+    dead port 1/2 on $mux $procmux$3631.
+    dead port 2/2 on $mux $procmux$3631.
+    dead port 1/2 on $mux $procmux$3627.
+    dead port 2/2 on $mux $procmux$3627.
+    dead port 1/2 on $mux $procmux$3624.
+    dead port 2/2 on $mux $procmux$3624.
+    dead port 1/2 on $mux $procmux$3622.
+    dead port 2/2 on $mux $procmux$3622.
+    dead port 1/2 on $mux $procmux$3619.
+    dead port 2/2 on $mux $procmux$3619.
+    dead port 1/2 on $mux $procmux$3615.
+    dead port 2/2 on $mux $procmux$3615.
+    dead port 1/2 on $mux $procmux$3612.
+    dead port 2/2 on $mux $procmux$3612.
+    dead port 1/2 on $mux $procmux$3610.
+    dead port 2/2 on $mux $procmux$3610.
+    dead port 1/2 on $mux $procmux$3607.
+    dead port 2/2 on $mux $procmux$3607.
+    dead port 1/2 on $mux $procmux$3603.
+    dead port 2/2 on $mux $procmux$3603.
+    dead port 1/2 on $mux $procmux$3600.
+    dead port 2/2 on $mux $procmux$3600.
+    dead port 1/2 on $mux $procmux$3598.
+    dead port 2/2 on $mux $procmux$3598.
+    dead port 1/2 on $mux $procmux$3595.
+    dead port 2/2 on $mux $procmux$3595.
+    dead port 1/2 on $mux $procmux$3591.
+    dead port 2/2 on $mux $procmux$3591.
+    dead port 1/2 on $mux $procmux$3588.
+    dead port 2/2 on $mux $procmux$3588.
+    dead port 1/2 on $mux $procmux$3586.
+    dead port 2/2 on $mux $procmux$3586.
+    dead port 1/2 on $mux $procmux$3583.
+    dead port 2/2 on $mux $procmux$3583.
+    dead port 1/2 on $mux $procmux$3579.
+    dead port 2/2 on $mux $procmux$3579.
+    dead port 1/2 on $mux $procmux$3576.
+    dead port 2/2 on $mux $procmux$3576.
+    dead port 1/2 on $mux $procmux$3574.
+    dead port 2/2 on $mux $procmux$3574.
+    dead port 1/2 on $mux $procmux$3571.
+    dead port 2/2 on $mux $procmux$3571.
+    dead port 1/2 on $mux $procmux$3569.
+    dead port 2/2 on $mux $procmux$3569.
+    dead port 1/2 on $mux $procmux$3564.
+    dead port 2/2 on $mux $procmux$3564.
+    dead port 1/2 on $mux $procmux$3561.
+    dead port 2/2 on $mux $procmux$3561.
+    dead port 1/2 on $mux $procmux$3559.
+    dead port 2/2 on $mux $procmux$3559.
+    dead port 1/2 on $mux $procmux$3556.
+    dead port 2/2 on $mux $procmux$3556.
+    dead port 1/2 on $mux $procmux$3554.
+    dead port 2/2 on $mux $procmux$3554.
+    dead port 1/2 on $mux $procmux$3549.
+    dead port 2/2 on $mux $procmux$3549.
+    dead port 1/2 on $mux $procmux$3546.
+    dead port 2/2 on $mux $procmux$3546.
+    dead port 1/2 on $mux $procmux$3544.
+    dead port 2/2 on $mux $procmux$3544.
+    dead port 1/2 on $mux $procmux$3541.
+    dead port 2/2 on $mux $procmux$3541.
+    dead port 1/2 on $mux $procmux$3539.
+    dead port 2/2 on $mux $procmux$3539.
+    dead port 1/2 on $mux $procmux$3534.
+    dead port 2/2 on $mux $procmux$3534.
+    dead port 1/2 on $mux $procmux$3531.
+    dead port 2/2 on $mux $procmux$3531.
+    dead port 1/2 on $mux $procmux$3529.
+    dead port 2/2 on $mux $procmux$3529.
+    dead port 1/2 on $mux $procmux$3526.
+    dead port 2/2 on $mux $procmux$3526.
+    dead port 1/2 on $mux $procmux$3524.
+    dead port 2/2 on $mux $procmux$3524.
+    dead port 1/2 on $mux $procmux$3519.
+    dead port 2/2 on $mux $procmux$3519.
+    dead port 1/2 on $mux $procmux$3516.
+    dead port 2/2 on $mux $procmux$3516.
+    dead port 1/2 on $mux $procmux$3514.
+    dead port 2/2 on $mux $procmux$3514.
+    dead port 1/2 on $mux $procmux$3511.
+    dead port 2/2 on $mux $procmux$3511.
+    dead port 1/2 on $mux $procmux$3509.
+    dead port 2/2 on $mux $procmux$3509.
+    dead port 1/2 on $mux $procmux$3507.
+    dead port 2/2 on $mux $procmux$3507.
+    dead port 1/2 on $mux $procmux$3501.
+    dead port 2/2 on $mux $procmux$3501.
+    dead port 1/2 on $mux $procmux$3498.
+    dead port 2/2 on $mux $procmux$3498.
+    dead port 1/2 on $mux $procmux$3496.
+    dead port 2/2 on $mux $procmux$3496.
+    dead port 1/2 on $mux $procmux$3493.
+    dead port 2/2 on $mux $procmux$3493.
+    dead port 1/2 on $mux $procmux$3491.
+    dead port 2/2 on $mux $procmux$3491.
+    dead port 1/2 on $mux $procmux$3489.
+    dead port 2/2 on $mux $procmux$3489.
+    dead port 1/2 on $mux $procmux$3483.
+    dead port 2/2 on $mux $procmux$3483.
+    dead port 1/2 on $mux $procmux$3480.
+    dead port 2/2 on $mux $procmux$3480.
+    dead port 1/2 on $mux $procmux$3478.
+    dead port 2/2 on $mux $procmux$3478.
+    dead port 1/2 on $mux $procmux$3475.
+    dead port 2/2 on $mux $procmux$3475.
+    dead port 1/2 on $mux $procmux$3473.
+    dead port 2/2 on $mux $procmux$3473.
+    dead port 1/2 on $mux $procmux$3471.
+    dead port 2/2 on $mux $procmux$3471.
+    dead port 1/2 on $mux $procmux$3465.
+    dead port 2/2 on $mux $procmux$3465.
+    dead port 1/2 on $mux $procmux$3462.
+    dead port 2/2 on $mux $procmux$3462.
+    dead port 1/2 on $mux $procmux$3460.
+    dead port 2/2 on $mux $procmux$3460.
+    dead port 1/2 on $mux $procmux$3457.
+    dead port 2/2 on $mux $procmux$3457.
+    dead port 1/2 on $mux $procmux$3455.
+    dead port 2/2 on $mux $procmux$3455.
+    dead port 1/2 on $mux $procmux$3453.
+    dead port 2/2 on $mux $procmux$3453.
+    dead port 1/2 on $mux $procmux$3447.
+    dead port 2/2 on $mux $procmux$3447.
+    dead port 1/2 on $mux $procmux$3444.
+    dead port 2/2 on $mux $procmux$3444.
+    dead port 1/2 on $mux $procmux$3442.
+    dead port 2/2 on $mux $procmux$3442.
+    dead port 1/2 on $mux $procmux$3439.
+    dead port 2/2 on $mux $procmux$3439.
+    dead port 1/2 on $mux $procmux$3437.
+    dead port 2/2 on $mux $procmux$3437.
+    dead port 1/2 on $mux $procmux$3435.
+    dead port 2/2 on $mux $procmux$3435.
+    dead port 1/2 on $mux $procmux$3433.
+    dead port 2/2 on $mux $procmux$3433.
+    dead port 1/2 on $mux $procmux$3426.
+    dead port 2/2 on $mux $procmux$3426.
+    dead port 1/2 on $mux $procmux$3423.
+    dead port 2/2 on $mux $procmux$3423.
+    dead port 1/2 on $mux $procmux$3421.
+    dead port 2/2 on $mux $procmux$3421.
+    dead port 1/2 on $mux $procmux$3418.
+    dead port 2/2 on $mux $procmux$3418.
+    dead port 1/2 on $mux $procmux$3416.
+    dead port 2/2 on $mux $procmux$3416.
+    dead port 1/2 on $mux $procmux$3414.
+    dead port 2/2 on $mux $procmux$3414.
+    dead port 1/2 on $mux $procmux$3412.
+    dead port 2/2 on $mux $procmux$3412.
+    dead port 1/2 on $mux $procmux$3405.
+    dead port 2/2 on $mux $procmux$3405.
+    dead port 1/2 on $mux $procmux$3402.
+    dead port 2/2 on $mux $procmux$3402.
+    dead port 1/2 on $mux $procmux$3400.
+    dead port 2/2 on $mux $procmux$3400.
+    dead port 1/2 on $mux $procmux$3397.
+    dead port 2/2 on $mux $procmux$3397.
+    dead port 1/2 on $mux $procmux$3395.
+    dead port 2/2 on $mux $procmux$3395.
+    dead port 1/2 on $mux $procmux$3393.
+    dead port 2/2 on $mux $procmux$3393.
+    dead port 1/2 on $mux $procmux$3391.
+    dead port 2/2 on $mux $procmux$3391.
+    dead port 1/2 on $mux $procmux$3389.
+    dead port 2/2 on $mux $procmux$3389.
+    dead port 1/2 on $mux $procmux$3381.
+    dead port 2/2 on $mux $procmux$3381.
+    dead port 1/2 on $mux $procmux$3378.
+    dead port 2/2 on $mux $procmux$3378.
+    dead port 1/2 on $mux $procmux$3376.
+    dead port 2/2 on $mux $procmux$3376.
+    dead port 1/2 on $mux $procmux$3373.
+    dead port 2/2 on $mux $procmux$3373.
+    dead port 1/2 on $mux $procmux$3371.
+    dead port 2/2 on $mux $procmux$3371.
+    dead port 1/2 on $mux $procmux$3369.
+    dead port 2/2 on $mux $procmux$3369.
+    dead port 1/2 on $mux $procmux$3367.
+    dead port 2/2 on $mux $procmux$3367.
+    dead port 1/2 on $mux $procmux$3365.
+    dead port 2/2 on $mux $procmux$3365.
+    dead port 1/2 on $mux $procmux$3357.
+    dead port 1/2 on $mux $procmux$3354.
+    dead port 1/2 on $mux $procmux$3352.
+    dead port 2/2 on $mux $procmux$3349.
+    dead port 2/2 on $mux $procmux$3347.
+    dead port 2/2 on $mux $procmux$3345.
+    dead port 1/2 on $mux $procmux$3343.
+    dead port 2/2 on $mux $procmux$3341.
+    dead port 1/2 on $mux $procmux$3324.
+    dead port 2/2 on $mux $procmux$3324.
+    dead port 1/2 on $mux $procmux$3321.
+    dead port 2/2 on $mux $procmux$3321.
+    dead port 1/2 on $mux $procmux$3319.
+    dead port 2/2 on $mux $procmux$3319.
+    dead port 1/2 on $mux $procmux$3316.
+    dead port 2/2 on $mux $procmux$3316.
+    dead port 1/2 on $mux $procmux$3314.
+    dead port 2/2 on $mux $procmux$3314.
+    dead port 1/2 on $mux $procmux$3312.
+    dead port 2/2 on $mux $procmux$3312.
+    dead port 1/2 on $mux $procmux$3309.
+    dead port 2/2 on $mux $procmux$3309.
+    dead port 1/2 on $mux $procmux$3303.
+    dead port 2/2 on $mux $procmux$3303.
+    dead port 1/2 on $mux $procmux$3300.
+    dead port 2/2 on $mux $procmux$3300.
+    dead port 1/2 on $mux $procmux$3298.
+    dead port 2/2 on $mux $procmux$3298.
+    dead port 1/2 on $mux $procmux$3295.
+    dead port 2/2 on $mux $procmux$3295.
+    dead port 1/2 on $mux $procmux$3293.
+    dead port 2/2 on $mux $procmux$3293.
+    dead port 1/2 on $mux $procmux$3291.
+    dead port 2/2 on $mux $procmux$3291.
+    dead port 1/2 on $mux $procmux$3288.
+    dead port 2/2 on $mux $procmux$3288.
+    dead port 1/2 on $mux $procmux$3282.
+    dead port 2/2 on $mux $procmux$3282.
+    dead port 1/2 on $mux $procmux$3279.
+    dead port 2/2 on $mux $procmux$3279.
+    dead port 1/2 on $mux $procmux$3277.
+    dead port 2/2 on $mux $procmux$3277.
+    dead port 1/2 on $mux $procmux$3274.
+    dead port 2/2 on $mux $procmux$3274.
+    dead port 1/2 on $mux $procmux$3272.
+    dead port 2/2 on $mux $procmux$3272.
+    dead port 1/2 on $mux $procmux$3270.
+    dead port 2/2 on $mux $procmux$3270.
+    dead port 1/2 on $mux $procmux$3267.
+    dead port 2/2 on $mux $procmux$3267.
+    dead port 1/2 on $mux $procmux$3265.
+    dead port 2/2 on $mux $procmux$3265.
+    dead port 1/2 on $mux $procmux$3258.
+    dead port 2/2 on $mux $procmux$3258.
+    dead port 1/2 on $mux $procmux$3255.
+    dead port 2/2 on $mux $procmux$3255.
+    dead port 1/2 on $mux $procmux$3253.
+    dead port 2/2 on $mux $procmux$3253.
+    dead port 1/2 on $mux $procmux$3250.
+    dead port 2/2 on $mux $procmux$3250.
+    dead port 1/2 on $mux $procmux$3248.
+    dead port 2/2 on $mux $procmux$3248.
+    dead port 1/2 on $mux $procmux$3246.
+    dead port 2/2 on $mux $procmux$3246.
+    dead port 1/2 on $mux $procmux$3243.
+    dead port 2/2 on $mux $procmux$3243.
+    dead port 1/2 on $mux $procmux$3241.
+    dead port 2/2 on $mux $procmux$3241.
+    dead port 1/2 on $mux $procmux$3234.
+    dead port 2/2 on $mux $procmux$3234.
+    dead port 1/2 on $mux $procmux$3231.
+    dead port 2/2 on $mux $procmux$3231.
+    dead port 1/2 on $mux $procmux$3229.
+    dead port 2/2 on $mux $procmux$3229.
+    dead port 1/2 on $mux $procmux$3226.
+    dead port 2/2 on $mux $procmux$3226.
+    dead port 1/2 on $mux $procmux$3224.
+    dead port 2/2 on $mux $procmux$3224.
+    dead port 1/2 on $mux $procmux$3222.
+    dead port 2/2 on $mux $procmux$3222.
+    dead port 1/2 on $mux $procmux$3219.
+    dead port 2/2 on $mux $procmux$3219.
+    dead port 1/2 on $mux $procmux$3217.
+    dead port 2/2 on $mux $procmux$3217.
+    dead port 1/2 on $mux $procmux$3215.
+    dead port 2/2 on $mux $procmux$3215.
+    dead port 1/2 on $mux $procmux$3207.
+    dead port 2/2 on $mux $procmux$3207.
+    dead port 1/2 on $mux $procmux$3204.
+    dead port 2/2 on $mux $procmux$3204.
+    dead port 1/2 on $mux $procmux$3202.
+    dead port 2/2 on $mux $procmux$3202.
+    dead port 1/2 on $mux $procmux$3199.
+    dead port 2/2 on $mux $procmux$3199.
+    dead port 1/2 on $mux $procmux$3197.
+    dead port 2/2 on $mux $procmux$3197.
+    dead port 1/2 on $mux $procmux$3195.
+    dead port 2/2 on $mux $procmux$3195.
+    dead port 1/2 on $mux $procmux$3192.
+    dead port 2/2 on $mux $procmux$3192.
+    dead port 1/2 on $mux $procmux$3190.
+    dead port 2/2 on $mux $procmux$3190.
+    dead port 1/2 on $mux $procmux$3188.
+    dead port 2/2 on $mux $procmux$3188.
+Removed 1328 multiplexer ports.
+<suppressed ~82 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+  Optimizing cells in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+  Optimizing cells in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+  Optimizing cells in module \spi_slave_top.
+  Optimizing cells in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+Finding identical cells in module `\spi_slave_top'.
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$4108 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[3]).
+Adding EN signal on $procdff$4109 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $add$/workspace/rtl/spi_slave.v:133$357_Y, Q = \regs[4]).
+Adding EN signal on $procdff$4110 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $procmux$1054_Y, Q = \regs[5]).
+Adding EN signal on $procdff$4111 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $procmux$999_Y, Q = \regs[6]).
+Adding EN signal on $procdff$4112 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[7]).
+Adding EN signal on $procdff$4095 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $procmux$1354_Y, Q = \miso).
+Adding EN signal on $procdff$4096 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $procmux$1338_Y, Q = \busy).
+Adding EN signal on $procdff$4097 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $procmux$1332_Y, Q = \state).
+Adding EN signal on $procdff$4098 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $procmux$1311_Y, Q = \bit_cnt).
+Adding EN signal on $procdff$4099 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $procmux$1285_Y, Q = \sh_in).
+Adding EN signal on $procdff$4100 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $procmux$1273_Y, Q = \sh_out).
+Adding EN signal on $procdff$4101 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = \sh_in [6], Q = \is_write).
+Adding EN signal on $procdff$4102 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = { \sh_in [5:0] \mosi }, Q = \addr).
+Adding EN signal on $procdff$4105 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[0]).
+Adding EN signal on $procdff$4106 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $procmux$1177_Y, Q = \regs[1]).
+Adding EN signal on $procdff$4107 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[2]).
+Setting constant 1-bit at position 0 on $procdff$4114 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 1 on $procdff$4114 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 2 on $procdff$4114 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 3 on $procdff$4114 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 4 on $procdff$4114 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 5 on $procdff$4114 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 6 on $procdff$4114 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 7 on $procdff$4114 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 0 on $procdff$4115 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 1 on $procdff$4115 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Setting constant 1-bit at position 2 on $procdff$4115 ($adff) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Adding EN signal on $procdff$4130 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[3]).
+Adding EN signal on $procdff$4131 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $add$/workspace/rtl/spi_slave.v:133$277_Y, Q = \regs[4]).
+Adding EN signal on $procdff$4132 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $procmux$1967_Y, Q = \regs[5]).
+Adding EN signal on $procdff$4133 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $procmux$1912_Y, Q = \regs[6]).
+Adding EN signal on $procdff$4134 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[7]).
+Adding EN signal on $procdff$4117 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $procmux$2267_Y, Q = \miso).
+Adding EN signal on $procdff$4118 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $procmux$2251_Y, Q = \busy).
+Adding EN signal on $procdff$4119 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $procmux$2245_Y, Q = \state).
+Adding EN signal on $procdff$4120 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $procmux$2224_Y, Q = \bit_cnt).
+Adding EN signal on $procdff$4121 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $procmux$2198_Y, Q = \sh_in).
+Adding EN signal on $procdff$4122 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $procmux$2186_Y, Q = \sh_out).
+Adding EN signal on $procdff$4123 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = \sh_in [6], Q = \is_write).
+Adding EN signal on $procdff$4124 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = { \sh_in [5:0] \mosi }, Q = \addr).
+Adding EN signal on $procdff$4127 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[0]).
+Adding EN signal on $procdff$4128 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $procmux$2090_Y, Q = \regs[1]).
+Adding EN signal on $procdff$4129 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[2]).
+Setting constant 1-bit at position 0 on $procdff$4135 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 1 on $procdff$4135 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 2 on $procdff$4135 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 0 on $procdff$4136 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 1 on $procdff$4136 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 2 on $procdff$4136 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 3 on $procdff$4136 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 4 on $procdff$4136 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 5 on $procdff$4136 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 6 on $procdff$4136 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Setting constant 1-bit at position 7 on $procdff$4136 ($adff) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Adding EN signal on $procdff$4152 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[3]).
+Adding EN signal on $procdff$4153 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $add$/workspace/rtl/spi_slave.v:133$197_Y, Q = \regs[4]).
+Adding EN signal on $procdff$4154 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $procmux$2880_Y, Q = \regs[5]).
+Adding EN signal on $procdff$4155 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $procmux$2825_Y, Q = \regs[6]).
+Adding EN signal on $procdff$4156 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[7]).
+Adding EN signal on $procdff$4139 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $procmux$3180_Y, Q = \miso).
+Adding EN signal on $procdff$4140 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $procmux$3164_Y, Q = \busy).
+Adding EN signal on $procdff$4141 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $procmux$3158_Y, Q = \state).
+Adding EN signal on $procdff$4142 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $procmux$3137_Y, Q = \bit_cnt).
+Adding EN signal on $procdff$4143 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $procmux$3111_Y, Q = \sh_in).
+Adding EN signal on $procdff$4144 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $procmux$3099_Y, Q = \sh_out).
+Adding EN signal on $procdff$4145 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = \sh_in [6], Q = \is_write).
+Adding EN signal on $procdff$4146 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = { \sh_in [5:0] \mosi }, Q = \addr).
+Adding EN signal on $procdff$4149 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[0]).
+Adding EN signal on $procdff$4150 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $procmux$3003_Y, Q = \regs[1]).
+Adding EN signal on $procdff$4151 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[2]).
+Setting constant 1-bit at position 0 on $procdff$4157 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 1 on $procdff$4157 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 2 on $procdff$4157 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 0 on $procdff$4158 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 1 on $procdff$4158 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 2 on $procdff$4158 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 3 on $procdff$4158 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 4 on $procdff$4158 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 5 on $procdff$4158 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 6 on $procdff$4158 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Setting constant 1-bit at position 7 on $procdff$4158 ($adff) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Adding EN signal on $procdff$4174 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[3]).
+Adding EN signal on $procdff$4175 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $add$/workspace/rtl/spi_slave.v:133$437_Y, Q = \regs[4]).
+Adding EN signal on $procdff$4176 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $procmux$3793_Y, Q = \regs[5]).
+Adding EN signal on $procdff$4177 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $procmux$3738_Y, Q = \regs[6]).
+Adding EN signal on $procdff$4178 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[7]).
+Adding EN signal on $procdff$4161 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $procmux$4093_Y, Q = \miso).
+Adding EN signal on $procdff$4162 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $procmux$4077_Y, Q = \busy).
+Adding EN signal on $procdff$4163 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $procmux$4071_Y, Q = \state).
+Adding EN signal on $procdff$4164 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $procmux$4050_Y, Q = \bit_cnt).
+Adding EN signal on $procdff$4165 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $procmux$4024_Y, Q = \sh_in).
+Adding EN signal on $procdff$4166 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $procmux$4012_Y, Q = \sh_out).
+Adding EN signal on $procdff$4167 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = \sh_in [6], Q = \is_write).
+Adding EN signal on $procdff$4168 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = { \sh_in [5:0] \mosi }, Q = \addr).
+Adding EN signal on $procdff$4171 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[0]).
+Adding EN signal on $procdff$4172 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $procmux$3916_Y, Q = \regs[1]).
+Adding EN signal on $procdff$4173 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = { \sh_in [6:0] \mosi }, Q = \regs[2]).
+Setting constant 1-bit at position 0 on $procdff$4179 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 1 on $procdff$4179 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 2 on $procdff$4179 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 0 on $procdff$4180 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 1 on $procdff$4180 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 2 on $procdff$4180 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 3 on $procdff$4180 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 4 on $procdff$4180 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 5 on $procdff$4180 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 6 on $procdff$4180 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Setting constant 1-bit at position 7 on $procdff$4180 ($adff) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Removed 296 unused cells and 2458 unused wires.
+<suppressed ~301 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+<suppressed ~6 debug messages>
+Optimizing module spi_slave_top.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_slave_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+  Optimizing cells in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+  Optimizing cells in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+  Optimizing cells in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+  Optimizing cells in module \spi_slave_top.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+<suppressed ~138 debug messages>
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+<suppressed ~138 debug messages>
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+<suppressed ~138 debug messages>
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+<suppressed ~138 debug messages>
+Finding identical cells in module `\spi_slave_top'.
+Removed a total of 184 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+Removed 0 unused cells and 184 unused wires.
+<suppressed ~4 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Optimizing module spi_slave_top.
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_slave_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+  Optimizing cells in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+  Optimizing cells in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+  Optimizing cells in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+  Optimizing cells in module \spi_slave_top.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+Finding identical cells in module `\spi_slave_top'.
+Removed a total of 0 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Optimizing module spi_slave_top.
+
+5.23. Finished OPT passes. (There is nothing left to do.)
+
+6. Executing FSM pass (extract and optimize FSM).
+
+6.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+
+6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Optimizing module spi_slave_top.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+Finding identical cells in module `\spi_slave_top'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_slave_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+  Optimizing cells in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+  Optimizing cells in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+  Optimizing cells in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+  Optimizing cells in module \spi_slave_top.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+Finding identical cells in module `\spi_slave_top'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Optimizing module spi_slave_top.
+
+7.9. Finished OPT passes. (There is nothing left to do.)
+
+8. Executing MEMORY pass.
+
+8.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+
+8.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+
+8.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Optimizing module spi_slave_top.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+Finding identical cells in module `\spi_slave_top'.
+Removed a total of 0 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_slave_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+  Optimizing cells in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+  Optimizing cells in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+  Optimizing cells in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+  Optimizing cells in module \spi_slave_top.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+Finding identical cells in module `\spi_slave_top'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Optimizing module spi_slave_top.
+
+9.9. Finished OPT passes. (There is nothing left to do.)
+
+10. Executing TECHMAP pass (map to technology primitives).
+
+10.1. Executing Verilog-2005 frontend: /home/node/tools/root/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/home/node/tools/root/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+10.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $reduce_bool.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=7:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=3:B_SIGNED=0:B_WIDTH=3:Y_WIDTH=3:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$72f7795a18b8bd21d2def9f98cbb7d0e4ff65a7f\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod$fdd20cfde6eff5e426e814d02912ca76c51febc9\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2689 debug messages>
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+<suppressed ~919 debug messages>
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+<suppressed ~919 debug messages>
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+<suppressed ~919 debug messages>
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+<suppressed ~919 debug messages>
+Optimizing module spi_slave_top.
+<suppressed ~208 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+<suppressed ~447 debug messages>
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+<suppressed ~429 debug messages>
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+<suppressed ~456 debug messages>
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+<suppressed ~432 debug messages>
+Finding identical cells in module `\spi_slave_top'.
+<suppressed ~6 debug messages>
+Removed a total of 590 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \spi_slave_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+  Optimizing cells in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+  Optimizing cells in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+  Optimizing cells in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+  Optimizing cells in module \spi_slave_top.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+Finding identical cells in module `\spi_slave_top'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$12014 ($_DFFE_PN0P_) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $0\regs[5][7:0] [7], Q = \regs[5] [7]).
+Adding EN signal on $auto$ff.cc:266:slice$12007 ($_DFFE_PN0P_) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $0\regs[5][7:0] [0], Q = \regs[5] [0]).
+Adding EN signal on $auto$ff.cc:266:slice$12008 ($_DFFE_PN0P_) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $0\regs[5][7:0] [1], Q = \regs[5] [1]).
+Adding EN signal on $auto$ff.cc:266:slice$12009 ($_DFFE_PN0P_) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $0\regs[5][7:0] [2], Q = \regs[5] [2]).
+Adding EN signal on $auto$ff.cc:266:slice$12010 ($_DFFE_PN0P_) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $0\regs[5][7:0] [3], Q = \regs[5] [3]).
+Adding EN signal on $auto$ff.cc:266:slice$12011 ($_DFFE_PN0P_) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $0\regs[5][7:0] [4], Q = \regs[5] [4]).
+Adding EN signal on $auto$ff.cc:266:slice$12012 ($_DFFE_PN0P_) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $0\regs[5][7:0] [5], Q = \regs[5] [5]).
+Adding EN signal on $auto$ff.cc:266:slice$12013 ($_DFFE_PN0P_) from module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave (D = $0\regs[5][7:0] [6], Q = \regs[5] [6]).
+Adding EN signal on $auto$ff.cc:266:slice$10143 ($_DFFE_PN0P_) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $0\regs[5][7:0] [7], Q = \regs[5] [7]).
+Adding EN signal on $auto$ff.cc:266:slice$10136 ($_DFFE_PN0P_) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $0\regs[5][7:0] [0], Q = \regs[5] [0]).
+Adding EN signal on $auto$ff.cc:266:slice$10137 ($_DFFE_PN0P_) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $0\regs[5][7:0] [1], Q = \regs[5] [1]).
+Adding EN signal on $auto$ff.cc:266:slice$10138 ($_DFFE_PN0P_) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $0\regs[5][7:0] [2], Q = \regs[5] [2]).
+Adding EN signal on $auto$ff.cc:266:slice$10139 ($_DFFE_PN0P_) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $0\regs[5][7:0] [3], Q = \regs[5] [3]).
+Adding EN signal on $auto$ff.cc:266:slice$10140 ($_DFFE_PN0P_) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $0\regs[5][7:0] [4], Q = \regs[5] [4]).
+Adding EN signal on $auto$ff.cc:266:slice$10141 ($_DFFE_PN0P_) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $0\regs[5][7:0] [5], Q = \regs[5] [5]).
+Adding EN signal on $auto$ff.cc:266:slice$10142 ($_DFFE_PN0P_) from module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave (D = $0\regs[5][7:0] [6], Q = \regs[5] [6]).
+Adding EN signal on $auto$ff.cc:266:slice$8272 ($_DFFE_PN0P_) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $0\regs[5][7:0] [7], Q = \regs[5] [7]).
+Adding EN signal on $auto$ff.cc:266:slice$8265 ($_DFFE_PN0P_) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $0\regs[5][7:0] [0], Q = \regs[5] [0]).
+Adding EN signal on $auto$ff.cc:266:slice$8266 ($_DFFE_PN0P_) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $0\regs[5][7:0] [1], Q = \regs[5] [1]).
+Adding EN signal on $auto$ff.cc:266:slice$8267 ($_DFFE_PN0P_) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $0\regs[5][7:0] [2], Q = \regs[5] [2]).
+Adding EN signal on $auto$ff.cc:266:slice$8268 ($_DFFE_PN0P_) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $0\regs[5][7:0] [3], Q = \regs[5] [3]).
+Adding EN signal on $auto$ff.cc:266:slice$8269 ($_DFFE_PN0P_) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $0\regs[5][7:0] [4], Q = \regs[5] [4]).
+Adding EN signal on $auto$ff.cc:266:slice$8270 ($_DFFE_PN0P_) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $0\regs[5][7:0] [5], Q = \regs[5] [5]).
+Adding EN signal on $auto$ff.cc:266:slice$8271 ($_DFFE_PN0P_) from module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave (D = $0\regs[5][7:0] [6], Q = \regs[5] [6]).
+Adding EN signal on $auto$ff.cc:266:slice$6167 ($_DFFE_PN0P_) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $0\regs[5][7:0] [7], Q = \regs[5] [7]).
+Adding EN signal on $auto$ff.cc:266:slice$6160 ($_DFFE_PN0P_) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $0\regs[5][7:0] [0], Q = \regs[5] [0]).
+Adding EN signal on $auto$ff.cc:266:slice$6161 ($_DFFE_PN0P_) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $0\regs[5][7:0] [1], Q = \regs[5] [1]).
+Adding EN signal on $auto$ff.cc:266:slice$6162 ($_DFFE_PN0P_) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $0\regs[5][7:0] [2], Q = \regs[5] [2]).
+Adding EN signal on $auto$ff.cc:266:slice$6163 ($_DFFE_PN0P_) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $0\regs[5][7:0] [3], Q = \regs[5] [3]).
+Adding EN signal on $auto$ff.cc:266:slice$6164 ($_DFFE_PN0P_) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $0\regs[5][7:0] [4], Q = \regs[5] [4]).
+Adding EN signal on $auto$ff.cc:266:slice$6165 ($_DFFE_PN0P_) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $0\regs[5][7:0] [5], Q = \regs[5] [5]).
+Adding EN signal on $auto$ff.cc:266:slice$6166 ($_DFFE_PN0P_) from module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave (D = $0\regs[5][7:0] [6], Q = \regs[5] [6]).
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+Removed 128 unused cells and 2502 unused wires.
+<suppressed ~137 debug messages>
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+<suppressed ~84 debug messages>
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+<suppressed ~84 debug messages>
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+<suppressed ~84 debug messages>
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+<suppressed ~84 debug messages>
+Optimizing module spi_slave_top.
+
+11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \spi_slave_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+  Optimizing cells in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+  Optimizing cells in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+  Optimizing cells in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+  Optimizing cells in module \spi_slave_top.
+Performed a total of 0 changes.
+
+11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+<suppressed ~327 debug messages>
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+<suppressed ~327 debug messages>
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+<suppressed ~324 debug messages>
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+<suppressed ~327 debug messages>
+Finding identical cells in module `\spi_slave_top'.
+Removed a total of 435 cells.
+
+11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+Removed 0 unused cells and 377 unused wires.
+<suppressed ~4 debug messages>
+
+11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Optimizing module spi_slave_top.
+
+11.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \spi_slave_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+  Optimizing cells in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+  Optimizing cells in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+  Optimizing cells in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+  Optimizing cells in module \spi_slave_top.
+Performed a total of 0 changes.
+
+11.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave'.
+Finding identical cells in module `$paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave'.
+Finding identical cells in module `$paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave'.
+Finding identical cells in module `$paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave'.
+Finding identical cells in module `\spi_slave_top'.
+Removed a total of 0 cells.
+
+11.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave..
+Finding unused cells or wires in module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave..
+Finding unused cells or wires in module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave..
+Finding unused cells or wires in module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave..
+Finding unused cells or wires in module \spi_slave_top..
+
+11.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave.
+Optimizing module $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave.
+Optimizing module $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave.
+Optimizing module $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave.
+Optimizing module spi_slave_top.
+
+11.23. Finished OPT passes. (There is nothing left to do.)
+
+12. Printing statistics.
+
+=== $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave ===
+
+   Number of wires:                286
+   Number of wire bits:           1099
+   Number of public wires:          41
+   Number of public wire bits:     187
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                755
+     $_AND_                        144
+     $_DFFE_PN0P_                   87
+     $_DFFE_PN1P_                    7
+     $_DFF_PN1_                      2
+     $_MUX_                        299
+     $_NOT_                         51
+     $_OR_                         156
+     $_XOR_                          9
+
+=== $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave ===
+
+   Number of wires:                291
+   Number of wire bits:           1107
+   Number of public wires:          41
+   Number of public wire bits:     187
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                761
+     $_AND_                        150
+     $_DFFE_PN0P_                   87
+     $_DFFE_PN1P_                    7
+     $_DFF_PN0_                      1
+     $_DFF_PN1_                      1
+     $_MUX_                        299
+     $_NOT_                         51
+     $_OR_                         156
+     $_XOR_                          9
+
+=== $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave ===
+
+   Number of wires:                284
+   Number of wire bits:           1096
+   Number of public wires:          41
+   Number of public wire bits:     187
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                753
+     $_AND_                        141
+     $_DFFE_PN0P_                   87
+     $_DFFE_PN1P_                    7
+     $_DFF_PN0_                      1
+     $_DFF_PN1_                      1
+     $_MUX_                        299
+     $_NOT_                         51
+     $_OR_                         157
+     $_XOR_                          9
+
+=== $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave ===
+
+   Number of wires:                292
+   Number of wire bits:           1108
+   Number of public wires:          41
+   Number of public wire bits:     187
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                760
+     $_AND_                        149
+     $_DFFE_PN0P_                   87
+     $_DFFE_PN1P_                    7
+     $_DFF_PN1_                      2
+     $_MUX_                        299
+     $_NOT_                         51
+     $_OR_                         156
+     $_XOR_                          9
+
+=== spi_slave_top ===
+
+   Number of wires:                 86
+   Number of wire bits:            479
+   Number of public wires:          56
+   Number of public wire bits:     337
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                212
+     $_MUX_                        198
+     $_NOT_                          2
+     $_OR_                           8
+     $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave      1
+     $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave      1
+     $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave      1
+     $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave      1
+
+=== design hierarchy ===
+
+   spi_slave_top                     1
+     $paramod$78c72ae60715485dba9144d3d34a99c17770cb64\spi_slave      1
+     $paramod$7cdc729665ad0be884b1740e4a8485c28c454155\spi_slave      1
+     $paramod$9d4802a096fbff9697094d4427dba2747a8dac8b\spi_slave      1
+     $paramod$a8832868eac9acd592cd2078f04190938fbddb4e\spi_slave      1
+
+   Number of wires:               1239
+   Number of wire bits:           4889
+   Number of public wires:         220
+   Number of public wire bits:    1085
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3237
+     $_AND_                        584
+     $_DFFE_PN0P_                  348
+     $_DFFE_PN1P_                   28
+     $_DFF_PN0_                      2
+     $_DFF_PN1_                      6
+     $_MUX_                       1394
+     $_NOT_                        206
+     $_OR_                         633
+     $_XOR_                         36
+
+Warnings: 1 unique messages, 5 total
+End of script. Logfile hash: 2fa582e326, CPU: user 3.79s system 0.09s, MEM: 34.11 MB peak
+Yosys 0.23 (git sha1 7ce5011c24b)
+Time spent: 35% 19x opt_expr (1 sec), 15% 15x opt_merge (0 sec), ...

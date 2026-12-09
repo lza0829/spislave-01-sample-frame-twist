@@ -1,0 +1,8 @@
+TWIST mode=0 MSB_FIRST sent=5c wall=5c read=5c GREEN
+TWIST mode=0 LSB_FIRST sent=5c wall=00 read=ff RED_TWIST
+TWIST mode=1 MSB_FIRST sent=5c wall=5c read=5c GREEN
+TWIST mode=1 LSB_FIRST sent=5c wall=00 read=ff RED_TWIST
+TWIST mode=2 MSB_FIRST sent=5c wall=5c read=5c GREEN
+TWIST mode=2 LSB_FIRST sent=5c wall=00 read=ff RED_TWIST
+TWIST mode=3 MSB_FIRST sent=5c wall=5c read=5c GREEN
+TWIST mode=3 LSB_FIRST sent=5c wall=00 read=ff RED_TWIST

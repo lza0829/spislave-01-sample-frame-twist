@@ -1,7 +1,16 @@
 # yosys：读入片从，检查锁存推断
+# 与后端 workspace.run_synth 使用同一条流程，保证综合闸两面同拍。
+# 不依赖 ABC 工艺映射，避免环境缺 berkeley-abc 时异常退出；
+# 锁存判定在后端通过日志中的 "inferred latch" 与 "$_DLATCH" 计数完成（须为 0）。
 read_verilog ../rtl/spi_slave.v ../rtl/spi_slave_top.v
 hierarchy -check -top spi_slave_top
-proc; opt; fsm; opt; memory; opt
-techmap; opt
+proc
+opt
+fsm
+opt
+memory
+opt
+techmap
+opt
 stat
 write_verilog -noattr /tmp/spislave_synth_out.v

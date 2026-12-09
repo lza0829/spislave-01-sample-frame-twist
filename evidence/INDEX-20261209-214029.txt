@@ -1,0 +1,7 @@
+片从红/绿片况证据
+时刻：20261209-214029
+绿态四档仿真：通过（GREEN-20261209-214029-four-mode-sim.log）
+绿态综合：GREEN-20261209-214029-synth.log（锁存告警应为 0）
+红态位序拧花：RED-20261209-214029-bit-twist.log（MSB 绿 / LSB 红 并排）
+红态历史版本覆盖：red_version_overwrite.log（修复前留存）
+红态历史四档边角：red_edge_raw.log（修复前留存）

@@ -2,11 +2,10 @@
 from __future__ import annotations
 
 import os
-import time
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -37,14 +36,15 @@ class DrillBody(BaseModel):
 
 
 def _gates(extra: dict[str, Any] | None = None) -> dict[str, Any]:
-    sim = (extra or {}).get("仿真") or ws._last_sim
-    synth = (extra or {}).get("综合") or ws._last_synth
+    extra = extra or {}
+    sim = extra.get("仿真") or ws._last_sim
+    synth = extra.get("综合") or ws._last_synth
     if sim is None:
         sim = {"通过": False, "失败条数": 1, "耗时毫秒": ws.stats.last_sim_ms}
     if synth is None:
         synth = {"通过": False, "锁存告警": 1, "耗时毫秒": ws.stats.last_synth_ms}
-    fail_n = int((extra or {}).get("未过条数", sim.get("失败条数") or 0))
-    faults = int((extra or {}).get("进程异常合计", ws.stats.process_faults))
+    fail_n = int(extra.get("未过条数", sim.get("失败条数") or 0))
+    faults = int(extra.get("进程异常合计", ws.stats.process_faults))
     sim_ms = float(sim.get("耗时毫秒") or 0)
     synth_ms = float(synth.get("耗时毫秒") or 0)
     latch = int(synth.get("锁存告警") or 0)
@@ -77,6 +77,27 @@ def _gates(extra: dict[str, Any] | None = None) -> dict[str, Any]:
     }
 
 
+def _five_faces(sim: dict[str, Any] | None = None, synth: dict[str, Any] | None = None) -> dict[str, Any]:
+    """五面同拍核对：线态/节拍/寄存墙/片况摘要/综合闸必须指向同一轮且互不打架。"""
+    sim = sim or ws._last_sim
+    synth = synth or ws._last_synth
+    problems: list[str] = []
+    if sim is None:
+        problems.append("尚无仿真快照")
+    if synth is None:
+        problems.append("尚无综合快照")
+    if sim and not sim.get("通过"):
+        problems.append("仿真未过，五面不得判齐")
+    if synth and (not synth.get("通过") or synth.get("锁存告警")):
+        problems.append("综合存在锁存或未过")
+    return {
+        "同轮": not problems,
+        "仿真轮次": sim.get("轮次") if sim else None,
+        "综合轮次": synth.get("轮次") if synth else None,
+        "问题": problems,
+    }
+
+
 @app.get("/api/health")
 def health():
     return {"状态": "正常", "服务": "片从"}
@@ -90,6 +111,7 @@ def status():
         "综合次数": ws.stats.synth_count,
         "试炼次数": ws.stats.drill_count,
         "进程异常": ws.stats.process_faults,
+        "当前轮次": ws.round_seq,
         "实例数": len(INSTANCES),
         "仿真器就绪": tools["仿真器"],
         "综合器就绪": tools["综合器"],
@@ -117,23 +139,38 @@ def wave():
     return ws.wave_view()
 
 
+@app.get("/api/mode")
+def mode_view(mode: int = Query(0, ge=0, le=3)):
+    return ws.mode_view(mode)
+
+
+@app.get("/api/rounds")
+def rounds():
+    return {
+        "当前轮次": ws.round_seq,
+        "快照轮次": sorted(ws._snapshots.keys()),
+        "历史": ws.stats.history,
+        "证据目录": str(ws.evidence_dir),
+    }
+
+
 @app.post("/api/sim/run")
 def sim_run():
     sim = ws.run_sim()
     gates = _gates({"仿真": sim})
-    return {"仿真": sim, "门槛": gates}
+    return {"仿真": sim, "门槛": gates, "五面": _five_faces(sim=sim)}
 
 
 @app.post("/api/synth/run")
 def synth_run():
     synth = ws.run_synth()
     gates = _gates({"综合": synth})
-    return {"综合": synth, "门槛": gates}
+    return {"综合": synth, "门槛": gates, "五面": _five_faces(synth=synth)}
 
 
 @app.get("/api/limits")
 def limits():
-    return {"门槛": _gates({}), "工具": ws.tool_status()}
+    return {"门槛": _gates({}), "工具": ws.tool_status(), "五面": _five_faces()}
 
 
 @app.get("/api/drills")
@@ -148,7 +185,7 @@ def drill_run(body: DrillBody):
     except ValueError as e:
         raise HTTPException(400, str(e)) from e
     gates = _gates({"未过条数": 0 if row["核对通过"] else 1})
-    return {"结果": row, "门槛": gates}
+    return {"结果": row, "门槛": gates, "五面": _five_faces()}
 
 
 @app.post("/api/drill/run-all")
@@ -165,38 +202,36 @@ def drill_all():
         }
     )
     batch["门槛"] = gates
-    batch["整批通过"] = all(g["通过"] for g in gates.values())
+    # 负例防线：仿真有失败条数时，整包绝不允许判通过
+    batch["整包通过"] = (
+        batch["未过条数"] == 0
+        and all(g["通过"] for g in gates.values())
+        and bool(ws._last_sim and ws._last_sim.get("通过"))
+        and _five_faces()["同轮"]
+    )
+    batch["五面"] = _five_faces()
     return batch
+
+
+@app.get("/api/summary")
+def summary_page():
+    """片况摘要页面：与导出接口共用 ws.summary_payload 同一份构造。"""
+    payload = ws.summary_payload()
+    gates = _gates({})
+    payload["门槛"] = gates
+    payload["五面"] = _five_faces()
+    payload["整包通过"] = all(g["通过"] for g in gates.values()) and _five_faces()["同轮"]
+    return payload
 
 
 @app.get("/api/export/summary")
 def export_summary():
-    if ws._last_sim is None:
-        ws.run_sim()
-    if ws._last_synth is None:
-        ws.run_synth()
+    payload = ws.summary_payload()
     gates = _gates({})
-    sim = ws._last_sim or {}
-    synth = ws._last_synth or {}
-    lines = [
-        "片从 · 片况摘要",
-        f"时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
-        f"仿真：{'通过' if sim.get('通过') else '未过'} · 失败 {sim.get('失败条数')}",
-        f"末态身份：{sim.get('末态身份')} · 数据：{sim.get('末态数据')} · 标志：{sim.get('末态标志')}",
-        f"综合：{'通过' if synth.get('通过') else '未过'} · 锁存告警 {synth.get('锁存告警')}",
-        "门闩：",
-    ]
-    for name, g in gates.items():
-        lines.append(f"- {name}：{'过' if g['通过'] else '未过'} · {g['说明']}")
-    lines.append("实例：")
-    for inst in INSTANCES:
-        lines.append(
-            f"- 〔{inst['编号']}〕{inst['片名']} · {inst['时钟极性']}/{inst['采样相位']}"
-        )
-    text = "\n".join(lines)
-    return {
-        "标题": "片况摘要",
-        "正文": text,
-        "行": [{"内容": ln} for ln in lines],
-        "整包通过": all(g["通过"] for g in gates.values()),
-    }
+    # 页面与导出字面一致：同一 payload，且失败条数非零时禁止整包通过
+    sim_ok = bool(ws._last_sim and ws._last_sim.get("通过"))
+    whole_pass = all(g["通过"] for g in gates.values()) and _five_faces()["同轮"] and sim_ok
+    payload["门槛"] = gates
+    payload["五面"] = _five_faces()
+    payload["整包通过"] = whole_pass
+    return payload

@@ -9,3 +9,10 @@ data-smoke/
 data-live/
 *.log
 .DS_Store
+
+# 前端构建产物不入库
+frontend/dist/
+
+# 证据日志需要留存可核，放行 evidence 目录下的 .log
+!evidence/
+!evidence/**/*.log

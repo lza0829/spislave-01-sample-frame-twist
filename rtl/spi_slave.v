@@ -1,5 +1,5 @@
 // SPI 从设备（系统时钟域）：片选采样 → 移位装帧 → 寄存器读写
-// CPOL/CPHA 决定采样边与更新边；身份寄存器只读
+// CPOL/CPHA 决定采样边与更新边；身份(addr0)与版本(addr7)寄存器只读
 module spi_slave #(
     parameter CPOL = 0,
     parameter CPHA = 0,
@@ -25,6 +25,10 @@ module spi_slave #(
     localparam ST_CMD  = 2'd1;
     localparam ST_DATA = 2'd2;
 
+    // 只读格地址：身份 0、版本 REG_N-1(=7)
+    localparam ADDR_ID  = 7'd0;
+    localparam ADDR_VER = REG_N - 1;
+
     reg [7:0] regs [0:REG_N-1];
     reg [1:0] state;
     reg [2:0] bit_cnt;
@@ -44,6 +48,8 @@ module spi_slave #(
     wire [7:0] sample_byte = {sh_in[6:0], mosi};
     wire [2:0] addr_idx = sample_byte[2:0];
     wire [2:0] write_idx = addr[2:0];
+    // 只读判定：身份、版本，或越界地址均拒写并记禁写标志
+    wire write_blocked = (addr == ADDR_ID) || (addr == ADDR_VER) || (addr >= REG_N);
 
     assign reg_id     = regs[0];
     assign reg_status = regs[1];
@@ -115,7 +121,8 @@ module spi_slave #(
                                 end
                             end else if (state == ST_DATA) begin
                                 if (is_write) begin
-                                    if (addr == 7'd0 || addr >= REG_N) begin
+                                    if (write_blocked) begin
+                                        // 身份/版本只读、越界拒写：墙面保持，置禁写标志(bit1)
                                         regs[5] <= regs[5] | 8'h02;
                                     end else begin
                                         regs[write_idx] <= sample_byte;
